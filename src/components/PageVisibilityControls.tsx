@@ -61,7 +61,7 @@ export function PageVisibilityControls({ userId, roles, accounts }: Props) {
           <Select disabled={busy || isPending || !!error || (kind !== "all" && !target)} value={rule ? rule.hidden ? "hide" : "show" : "inherit"} onValueChange={(v) => void change(p.url, v)}>
             <SelectTrigger className="w-32 shrink-0" aria-label={t(p.labelKey)}><SelectValue /></SelectTrigger><SelectContent>
               <SelectItem value="inherit">{t("pageRules.inherit")}</SelectItem><SelectItem value="hide">{t("pageRules.hide")}</SelectItem><SelectItem value="show">{t("pageRules.show")}</SelectItem>
-            </SelectContent></Select>
+            </SelectContent>
           </Select>
         </div>;
       })}
