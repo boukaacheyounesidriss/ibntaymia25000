@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
@@ -27,28 +28,31 @@ export const Route = createFileRoute("/dashboard/my-sessions")({
 
 type Rec = { student_id: string; status: string; students: { full_name: string } | null };
 type Sess = { id: string; session_date: string; period: string | null; subject: string | null; teacher_edit_count: number; created_at: string; classes: { name: string } | null; attendance_records: Rec[] };
-const LABEL: Record<string, string> = { present: "حاضر", absent: "غائب", late: "متأخر" };
 const NEXT: Record<string, string> = { present: "absent", absent: "late", late: "present" };
 
 function MySessions() {
   const { user } = useAuth();
+  const { t } = useTranslation();
+  const [page, setPage] = useState(0);
   const qc = useQueryClient();
+  const mayOverrideLate = usePermission("attendance.override_late", user?.id);
   const mayEdit = usePermission("attendance.edit_after_save", user?.id);
   const { data: limits } = useQuery({
     queryKey: ["edit-limits"],
     queryFn: async () => {
-      const { data } = await supabase.from("access_settings").select("key,value").in("key", ["attendance_teacher_max_edits", "attendance_edit_window_hours"]);
+      const { data, error } = await supabase.from("access_settings").select("key,value").in("key", ["attendance_teacher_max_edits", "attendance_edit_window_hours"]);
+      if (error) throw error;
       const m = Object.fromEntries((data ?? []).map((r) => [r.key, Number(r.value)]));
-      return { max: m["attendance_teacher_max_edits"] ?? 1, hours: m["attendance_edit_window_hours"] ?? 24 };
+      return { max: m["attendance_teacher_max_edits"] ?? 1, hours: m["attendance_edit_window_hours"] ?? 0 };
     },
   });
-  const { data: sessions = [], isLoading } = useQuery({
-    queryKey: ["my-sessions", user?.id],
+  const { data: sessions = [], isLoading, error } = useQuery({
+    queryKey: ["my-sessions", user?.id, page],
     enabled: !!user,
     queryFn: async () => {
       const { data, error } = await supabase.from("attendance_sessions")
         .select("id,session_date,period,subject,teacher_edit_count,created_at,classes(name),attendance_records(student_id,status,students(full_name))")
-        .eq("teacher_id", user?.id ?? "").order("created_at", { ascending: false }).limit(30);
+        .eq("teacher_id", user?.id ?? "").order("created_at", { ascending: false }).range(page * 30, page * 30 + 29);
       if (error) throw error;
       return (data ?? []) as unknown as Sess[];
     },
@@ -59,30 +63,31 @@ function MySessions() {
 
   async function saveEdit(s: Sess) {
     const changes = s.attendance_records.filter((r) => draft[r.student_id] && draft[r.student_id] !== r.status)
-      .map((r) => ({ student_id: r.student_id, status: draft[r.student_id] }));
-    if (!changes.length) return toast.message("لا تغييرات");
-    if (!confirm(`سيُحتسب هذا تعديلك الوحيد لهذه الحصة (${changes.length} تغيير). متابعة؟`)) return;
+      .map((r) => ({ student_id: r.student_id, status: draft[r.student_id] ?? r.status }));
+    if (!changes.length) return toast.message(t("sessionReview.noChanges"));
+    if (!confirm(t("sessionReview.confirm", { count: changes.length }))) return;
     setBusy(true);
     const { error } = await supabase.rpc("teacher_edit_attendance", { _session: s.id, _changes: changes });
     setBusy(false);
     if (error) return toast.error(friendlyError(error));
-    toast.success("تم حفظ التعديل");
+    toast.success(t("sessionReview.saved"));
     setOpen(null); setDraft({});
     void qc.invalidateQueries({ queryKey: ["my-sessions"] });
   }
 
   return (
     <div className="mx-auto max-w-2xl space-y-3 pb-24">
-      <h1 className="font-display text-2xl font-bold">حصصي المسجلة</h1>
+      <h1 className="font-display text-2xl font-bold">{t("nav.my_sessions")}</h1>
       <p className="text-sm text-muted-foreground">
-        يمكنك تعديل كل حصة {limits?.max ?? 1} مرة فقط خلال {limits?.hours ?? 24} ساعة من تسجيلها.
+        {limits && t(limits.hours > 0 ? "sessionReview.limits" : "sessionReview.unlimitedTime", limits)}
       </p>
-      {isLoading && <p className="text-sm text-muted-foreground">جارٍ التحميل...</p>}
-      {!isLoading && !sessions.length && <p className="text-sm text-muted-foreground">لم تسجل أي حصة بعد.</p>}
+      {isLoading && <p className="text-sm text-muted-foreground">{t("pageRules.loading")}</p>}
+      {!isLoading && !error && !sessions.length && <p className="text-sm text-muted-foreground">{t("sessionReview.empty")}</p>}
+      {error && <p className="text-destructive">{t("sessionReview.failed")}: {friendlyError(error)}</p>}
       {sessions.map((s) => {
         const absent = s.attendance_records.filter((r) => r.status === "absent").length;
         const late = s.attendance_records.filter((r) => r.status === "late").length;
-        const policy = attendanceEditState(s.created_at, s.teacher_edit_count, limits ?? { max: 1, hours: 24 });
+        const policy = attendanceEditState(s.created_at, s.teacher_edit_count, limits ?? { max: 1, hours: 0 });
         const expired = policy.expired;
         const used = policy.exhausted;
         const canEdit = !!limits && mayEdit === true && policy.canEdit;
@@ -94,33 +99,37 @@ function MySessions() {
                 <div className="text-xs text-muted-foreground">{s.session_date} {s.period ? `· ${s.period}` : ""}</div>
               </div>
               <div className="flex flex-wrap gap-2 text-xs">
-                <Badge variant="destructive">{absent} غائب</Badge>
-                <Badge variant="secondary">{late} متأخر</Badge>
-                {used ? <Badge variant="outline">استُعمل التعديل</Badge> : expired ? <Badge variant="outline">انتهت المهلة</Badge> : <Badge>قابل للتعديل</Badge>}
+                <Badge variant="destructive">{absent} {t("sessionReview.absent")}</Badge>
+                <Badge variant="secondary">{late} {t("sessionReview.late")}</Badge>
+                {used ? <Badge variant="outline">{t("sessionReview.used")}</Badge> : expired ? <Badge variant="outline">{t("sessionReview.expired")}</Badge> : <Badge>{t(canEdit ? "sessionReview.editable" : "sessionReview.readOnly")}</Badge>}
               </div>
               <Button size="sm" variant="outline" className="w-full" onClick={() => { setOpen(open === s.id ? null : s.id); setDraft({}); }}>
-                {open === s.id ? "إخفاء" : canEdit ? "عرض وتعديل" : "عرض"}
+                {t(open === s.id ? "sessionReview.hide" : canEdit ? "sessionReview.edit" : "sessionReview.view")}
               </Button>
               {open === s.id && (
                 <div className="space-y-1">
                   {s.attendance_records.map((r) => {
                     const st = draft[r.student_id] ?? r.status;
                     return (
-                      <Button variant="outline" key={r.student_id} type="button" disabled={!canEdit}
+                      <Button variant="outline" key={r.student_id} type="button" disabled={!canEdit || (r.status === "late" && mayOverrideLate !== true)}
                         onClick={() => setDraft((d) => ({ ...d, [r.student_id]: NEXT[st] ?? "present" }))}
-                        className="flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-sm disabled:opacity-80">
-                        <span>{r.students?.full_name}</span>
-                        <span className={st === "absent" ? "text-destructive" : st === "late" ? "text-primary" : "text-muted-foreground"}>{LABEL[st]}</span>
+                        className="flex min-h-11 w-full items-center justify-between h-auto whitespace-normal rounded-md border px-3 text-start text-sm disabled:opacity-80">
+                        <span className="min-w-0 break-words">{r.students?.full_name}</span>
+                        <span className={`shrink-0 ${st === "absent" ? "text-destructive" : st === "late" ? "text-primary" : "text-muted-foreground"}`}>{t(`sessionReview.${st}`)}</span>
                       </Button>
                     );
                   })}
-                  {canEdit && <Button className="w-full" disabled={busy} onClick={() => void saveEdit(s)}>حفظ التعديل (مرة واحدة)</Button>}
+                  {canEdit && <Button className="w-full" disabled={busy} onClick={() => void saveEdit(s)}>{t("sessionReview.save")}</Button>}
                 </div>
               )}
             </CardContent>
           </Card>
         );
       })}
+      <div className="flex justify-between gap-3">
+        <Button variant="outline" disabled={page === 0 || isLoading} onClick={() => { setPage((p) => p - 1); setOpen(null); }}>{t("sessionReview.previous")}</Button>
+        <Button variant="outline" disabled={sessions.length < 30 || isLoading} onClick={() => { setPage((p) => p + 1); setOpen(null); }}>{t("sessionReview.next")}</Button>
+      </div>
     </div>
   );
 }

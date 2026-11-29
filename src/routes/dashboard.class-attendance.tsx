@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { CheckCircle2, Clock, Save, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -39,6 +40,7 @@ const periodOf = (s: Slot) => (s.period_no != null ? String(s.period_no) : s.sta
 
 function TeacherQuickAttendance() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const today = localDate();
   const weekday = new Date().getDay();
@@ -143,19 +145,19 @@ function TeacherQuickAttendance() {
       await flushAttendanceOutbox();
       const remaining = readOutbox().find((q) => q.id === item.id);
       if (remaining?.error) toast.error(remaining.error);
-      else if (remaining) toast.success("حُفظ الحضور في الهاتف وسيُرسل للإدارة عند عودة الاتصال");
-      else toast.success("تم حفظ حضور الحصة لدى الإدارة");
+      else if (remaining) toast.success(t("outbox.localSaved"));
+      else toast.success(t("outbox.delivered"));
       setMarks({});
       void qc.invalidateQueries({ queryKey: ["qa-done"] });
       void qc.invalidateQueries({ queryKey: ["my-sessions"] });
     } catch (error) {
-      toast.error("تعذر حفظ الحضور على الهاتف", { description: friendlyError(error) });
+      toast.error(t("outbox.saveFailed"), { description: friendlyError(error) });
     } finally { setBusy(false); }
   }
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 pb-28">
-      <div className="flex flex-wrap items-center justify-between gap-2"><h1 className="font-display text-2xl font-bold">حضور حصتي</h1><Button asChild variant="outline" size="sm"><Link to="/dashboard/my-sessions">حصصي المسجلة</Link></Button></div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h1 className="font-display text-2xl font-bold">حضور حصتي</h1><Button asChild variant="outline" size="sm"><Link to="/dashboard/my-sessions">{t("nav.my_sessions")}</Link></Button></div>
       {isLoading && <p className="text-sm text-muted-foreground">جارٍ التحميل...</p>}
       {!isLoading && !slots.length && <p className="text-sm text-muted-foreground">لا حصص لك في جدول اليوم.</p>}
 
@@ -197,7 +199,7 @@ function TeacherQuickAttendance() {
             <p className="rounded-lg border border-destructive/40 p-2 text-xs">{unassigned} تلميذ غير موزَّع على الأفواج. <Link to="/dashboard/class-groups" className="font-semibold underline">وزّع الأفواج</Link></p>
           )}
           {isDone(slot, scope) ? (
-            <Card><CardContent className="flex items-center gap-2 pt-4 text-sm"><CheckCircle2 className="h-5 w-5 text-primary" />{pending(slot, scope) ? "حُفظت الحصة على الهاتف وتنتظر الإرسال." : "حضور هذه الحصة مسجّل."} <Link to="/dashboard/my-sessions" className="underline">مراجعة الحصص المسجلة</Link></CardContent></Card>
+            <Card><CardContent className="flex items-center gap-2 pt-4 text-sm"><CheckCircle2 className="h-5 w-5 text-primary" />{t(pending(slot, scope) ? "outbox.waiting" : "outbox.recorded")} <Link to="/dashboard/my-sessions" className="underline">{t("outbox.review")}</Link></CardContent></Card>
           ) : (
             <>
               {lockedList.length > 0 && (
