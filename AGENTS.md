@@ -41,3 +41,8 @@ use the editor.
 - Lesson files use private storage with post-reader RLS and author/post-scoped paths; signed URLs must never be persisted in post data so classroom access stays scoped.
 - Compress lesson photos only on user selection and keep the original when compression is disabled, fails, or grows the file; do not impose per-teacher quotas, and surface hosting storage failures honestly.
 - Digital-advisor navigation explicitly mirrors supervisor pages without adding raw technical access or owner-only role management; keep database authorization independent from menu visibility.
+
+- Teacher attendance uploads use an atomic security-invoker database function with a durable client receipt; retries must never create a second session or overwrite previously saved marks.
+- Offline attendance is queued under its signed-in author and shown or uploaded only for that author; rejected uploads stay on the device with their error so connection loss cannot silently erase attendance.
+- Apply page visibility through one shared policy in navigation and dashboard rendering; user exceptions override role rules, role rules override global rules, and visibility never broadens database permissions.
+- Teacher review uses the database edit-count and time-limit settings and the authorized edit RPC; keep a zero time window unlimited and gate edits with the same capability as the database.

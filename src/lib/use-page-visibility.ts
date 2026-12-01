@@ -11,13 +11,21 @@ export function usePageVisibility(userId: string | undefined, roles: string[]) {
     refetchOnWindowFocus: "always",
     queryFn: async () => {
       if (!userId) return { rules: [] as VisibilityRule[], customRoles: [] as string[] };
+      const fetchRules = async () => {
+        const rules: VisibilityRule[] = [];
+        for (let offset = 0; ; offset += 500) {
+          const { data, error } = await supabase.from("page_visibility_rules").select("page,target_type,target,hidden").order("id").range(offset, offset + 499);
+          if (error) throw error;
+          rules.push(...data);
+          if (data.length < 500) return rules;
+        }
+      };
       const [rules, custom] = await Promise.all([
-        supabase.from("page_visibility_rules").select("page,target_type,target,hidden").order("page").limit(1000),
+        fetchRules(),
         supabase.from("custom_user_roles").select("role_key").eq("user_id", userId).limit(100),
       ]);
-      if (rules.error) throw rules.error;
       if (custom.error) throw custom.error;
-      return { rules: rules.data, customRoles: custom.data.map((r) => r.role_key) };
+      return { rules, customRoles: custom.data.map((r) => r.role_key) };
     },
   });
   return {

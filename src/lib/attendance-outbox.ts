@@ -57,11 +57,11 @@ export async function flushAttendanceOutbox(): Promise<number> {
   if (running || typeof navigator === "undefined" || !navigator.onLine) return 0;
   const items = readOutbox();
   if (!items.length) return 0;
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session) return 0;
   running = true;
   let sent = 0;
   try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return 0;
     for (const item of items) {
       if (item.user_id !== session.user.id) continue;
       try {

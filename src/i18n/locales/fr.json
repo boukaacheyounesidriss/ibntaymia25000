@@ -425,7 +425,7 @@
     "home": "Tableau de bord"
   },
   "sessionReview": {
-    "limits": "{{max}} modifications par séance dans un délai de {{hours}} heures.",
+    "limits": "Modifications autorisées : {{max}} · délai : {{hours}} h.",
     "unlimitedTime": "{{max}} modifications par séance, sans limite de temps.",
     "empty": "Vous n’avez pas encore enregistré de séance.",
     "noChanges": "Aucune modification",

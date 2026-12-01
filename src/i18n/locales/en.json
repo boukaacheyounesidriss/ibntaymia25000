@@ -425,7 +425,7 @@
     "home": "Dashboard"
   },
   "sessionReview": {
-    "limits": "{{max}} edits per class within {{hours}} hours.",
+    "limits": "Allowed edits: {{max}} · time limit: {{hours}} h.",
     "unlimitedTime": "{{max}} edits per class, with no time limit.",
     "empty": "You have not recorded any classes yet.",
     "noChanges": "No changes",

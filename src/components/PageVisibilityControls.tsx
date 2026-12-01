@@ -18,9 +18,10 @@ export function PageVisibilityControls({ userId, roles, accounts }: Props) {
   const [search, setSearch] = useState("");
   const [busy, setBusy] = useState(false);
   const { data: rules = [], isPending, error } = useQuery({
-    queryKey: ["owner-page-rules"],
+    queryKey: ["owner-page-rules", kind, target],
+    enabled: kind === "all" || !!target,
     queryFn: async () => {
-      const { data, error } = await supabase.from("page_visibility_rules").select("id,page,target_type,target,hidden").order("page").limit(1000);
+      const { data, error } = await supabase.from("page_visibility_rules").select("id,page,target_type,target,hidden").eq("target_type", kind).eq("target", target).order("page").limit(1000);
       if (error) throw error;
       return data;
     },
