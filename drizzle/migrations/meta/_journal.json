@@ -225,6 +225,13 @@
       "when": 1795857425564,
       "tag": "0031_atomic_teacher_attendance_sync",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796113357741,
+      "tag": "0032_audit_presence_attendance_reset",
+      "breakpoints": true
     }
   ]
 }

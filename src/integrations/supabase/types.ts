@@ -167,6 +167,36 @@ export type Database = {
         }
         Relationships: []
       }
+      activity_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: number
+          row_id: string | null
+          summary: Json
+          table_name: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: never
+          row_id?: string | null
+          summary?: Json
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: never
+          row_id?: string | null
+          summary?: Json
+          table_name?: string
+        }
+        Relationships: []
+      }
       appearance_settings: {
         Row: {
           created_at: string
@@ -2103,6 +2133,27 @@ export type Database = {
         }
         Relationships: []
       }
+      user_presence: {
+        Row: {
+          current_path: string | null
+          last_seen: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          current_path?: string | null
+          last_seen?: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          current_path?: string | null
+          last_seen?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           assigned_at: string
@@ -2239,6 +2290,10 @@ export type Database = {
         Returns: undefined
       }
       preview_claim_token: { Args: { _code: string }; Returns: Json }
+      reset_attendance: {
+        Args: { _class: string; _confirm: string; _from: string; _to: string }
+        Returns: number
+      }
       reset_teacher_attendance_pin: {
         Args: { _teacher: string }
         Returns: undefined
