@@ -25,6 +25,7 @@ import { Route as TrustRouteImport } from './routes/trust'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as DashboardAbsenceReportRouteImport } from './routes/dashboard.absence-report'
+import { Route as DashboardActivityRouteImport } from './routes/dashboard.activity'
 import { Route as DashboardAdminRouteImport } from './routes/dashboard.admin'
 import { Route as DashboardAppearanceRouteImport } from './routes/dashboard.appearance'
 import { Route as DashboardAttendanceRouteImport } from './routes/dashboard.attendance'
@@ -162,6 +163,11 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
 const DashboardAbsenceReportRoute = DashboardAbsenceReportRouteImport.update({
   id: '/absence-report',
   path: '/absence-report',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardActivityRoute = DashboardActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardAdminRoute = DashboardAdminRouteImport.update({
@@ -474,6 +480,7 @@ export interface FileRoutesByFullPath {
   '/trust': typeof TrustRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/dashboard/absence-report': typeof DashboardAbsenceReportRoute
+  '/dashboard/activity': typeof DashboardActivityRoute
   '/dashboard/admin': typeof DashboardAdminRoute
   '/dashboard/appearance': typeof DashboardAppearanceRoute
   '/dashboard/attendance': typeof DashboardAttendanceRoute
@@ -549,6 +556,7 @@ export interface FileRoutesByTo {
   '/trust': typeof TrustRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/dashboard/absence-report': typeof DashboardAbsenceReportRoute
+  '/dashboard/activity': typeof DashboardActivityRoute
   '/dashboard/admin': typeof DashboardAdminRoute
   '/dashboard/appearance': typeof DashboardAppearanceRoute
   '/dashboard/attendance': typeof DashboardAttendanceRoute
@@ -626,6 +634,7 @@ export interface FileRoutesById {
   '/trust': typeof TrustRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/dashboard/absence-report': typeof DashboardAbsenceReportRoute
+  '/dashboard/activity': typeof DashboardActivityRoute
   '/dashboard/admin': typeof DashboardAdminRoute
   '/dashboard/appearance': typeof DashboardAppearanceRoute
   '/dashboard/attendance': typeof DashboardAttendanceRoute
@@ -704,6 +713,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/auth/callback'
     | '/dashboard/absence-report'
+    | '/dashboard/activity'
     | '/dashboard/admin'
     | '/dashboard/appearance'
     | '/dashboard/attendance'
@@ -779,6 +789,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/auth/callback'
     | '/dashboard/absence-report'
+    | '/dashboard/activity'
     | '/dashboard/admin'
     | '/dashboard/appearance'
     | '/dashboard/attendance'
@@ -855,6 +866,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/auth/callback'
     | '/dashboard/absence-report'
+    | '/dashboard/activity'
     | '/dashboard/admin'
     | '/dashboard/appearance'
     | '/dashboard/attendance'
@@ -1048,6 +1060,13 @@ declare module '@tanstack/react-router' {
       path: '/absence-report'
       fullPath: '/dashboard/absence-report'
       preLoaderRoute: typeof DashboardAbsenceReportRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/activity': {
+      id: '/dashboard/activity'
+      path: '/activity'
+      fullPath: '/dashboard/activity'
+      preLoaderRoute: typeof DashboardActivityRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/admin': {
@@ -1473,6 +1492,7 @@ const DashboardCardsRouteWithChildren = DashboardCardsRoute._addFileChildren(
 
 interface DashboardRouteChildren {
   DashboardAbsenceReportRoute: typeof DashboardAbsenceReportRoute
+  DashboardActivityRoute: typeof DashboardActivityRoute
   DashboardAdminRoute: typeof DashboardAdminRoute
   DashboardAppearanceRoute: typeof DashboardAppearanceRoute
   DashboardAttendanceRoute: typeof DashboardAttendanceRoute
@@ -1532,6 +1552,7 @@ interface DashboardRouteChildren {
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAbsenceReportRoute: DashboardAbsenceReportRoute,
+  DashboardActivityRoute: DashboardActivityRoute,
   DashboardAdminRoute: DashboardAdminRoute,
   DashboardAppearanceRoute: DashboardAppearanceRoute,
   DashboardAttendanceRoute: DashboardAttendanceRoute,

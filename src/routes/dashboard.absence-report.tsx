@@ -1,4 +1,8 @@
 import { AbsenceStudentRow } from "@/components/AbsenceStudentRow";
+import { AbsenceSearchPanel } from "@/components/AbsenceSearchPanel";
+import { AttendanceResetDialog } from "@/components/AttendanceResetDialog";
+import { usePermission } from "@/lib/permissions";
+import { isRoleOwnerIdentity } from "@/lib/role-owner";
 import { createFileRoute } from "@tanstack/react-router";
 import { friendlyError } from "@/lib/friendly-error";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -81,6 +85,8 @@ function AbsenceReportPage() {
   const { user, roles } = useAuth();
   const canJustify = roles.some((r) => ["admin", "director", "supervisor", "digital_advisor", "developer"].includes(r));
   const [date, setDate] = useState(today());
+  const resetPerm = usePermission("attendance.reset", user?.id);
+  const canReset = isRoleOwnerIdentity(user?.id) || (resetPerm === true && !roles.includes("admin") && !roles.includes("developer"));
   const [sending, setSending] = useState(false);
   const qc = useQueryClient();
   const [justifyRow, setJustifyRow] = useState<Row | null>(null);
@@ -250,6 +256,8 @@ function AbsenceReportPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {canReset && <div className="flex justify-end"><AttendanceResetDialog /></div>}
+      {canJustify && <AbsenceSearchPanel />}
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div className="flex items-start gap-3">
           <span className="mt-1 text-primary">

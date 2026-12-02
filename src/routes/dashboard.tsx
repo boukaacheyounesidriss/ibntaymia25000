@@ -5,6 +5,7 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/lib/use-auth";
+import { usePresenceHeartbeat } from "@/lib/use-presence";
 import { usePageVisibility } from "@/lib/use-page-visibility";
 import { Link } from "@tanstack/react-router";
 import { canAccess, defaultLandingFor } from "@/lib/nav-config";
@@ -37,6 +38,7 @@ function DashboardLayout() {
   const tour = useWelcomeTour();
   const { t } = useTranslation();
   const visibility = usePageVisibility(user?.id, roles);
+  usePresenceHeartbeat(user?.id, path);
 
   // Redirect unauthenticated users to login
   useEffect(() => {

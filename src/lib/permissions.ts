@@ -17,6 +17,7 @@ export const PERMISSION_GROUPS: PermissionGroup[] = [
       { key: "attendance.delete_session", label: "حذف جلسة حضور كاملة", enforced: true },
       { key: "attendance.view_all_classes", label: "رؤية حضور جميع الأقسام" },
       { key: "attendance.justify", label: "قبول أو رفض تبرير الغياب" },
+      { key: "attendance.reset", label: "تصفير ومسح سجلات الغياب لفترة محددة", hint: "عملية خطيرة لا يمكن التراجع عنها؛ تُوثَّق في سجل العمليات", enforced: true },
     ],
   },
   {

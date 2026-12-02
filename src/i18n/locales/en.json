@@ -57,7 +57,8 @@
     "class_groups": "Lab/TD groups",
     "teacher_space": "Teacher space",
     "my_teachers": "Teachers & lessons",
-    "my_sessions": "My recorded classes"
+    "my_sessions": "My recorded classes",
+    "activity": "Live activity & audit log"
   },
   "landing": {
     "hero_title": "Smart, secure school management — works offline",

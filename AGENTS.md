@@ -46,3 +46,5 @@ use the editor.
 - Offline attendance is queued under its signed-in author and shown or uploaded only for that author; rejected uploads stay on the device with their error so connection loss cannot silently erase attendance.
 - Apply page visibility through one shared policy in navigation and dashboard rendering; user exceptions override role rules, role rules override global rules, and visibility never broadens database permissions.
 - Teacher review uses the database edit-count and time-limit settings and the authorized edit RPC; keep a zero time window unlimited and gate edits with the same capability as the database.
+- Attendance audit trail is written by database triggers into an owner-only log, and presence is a self-upserted heartbeat readable only by the owner — so authorship cannot be forged from the client.
+- Attendance reset runs only through the owner-or-granted `attendance.reset` database function with a typed confirmation word; admin roles need an explicit grant, keeping the destructive action owner-controlled.

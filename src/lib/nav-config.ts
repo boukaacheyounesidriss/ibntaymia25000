@@ -91,6 +91,7 @@ export const NAV_ITEMS: NavItem[] = [
   { url: "/dashboard/import", labelKey: "nav.import", roles: ["admin"] },
   { url: "/dashboard/users", labelKey: "nav.users", roles: ["admin", "developer"] },
   { url: "/dashboard/permissions", labelKey: "nav.permissions", roles: ["admin", "developer"] },
+  { url: "/dashboard/activity", labelKey: "nav.activity", roles: ["admin", "developer"] },
   { url: "/dashboard/data", labelKey: "nav.data_explorer", roles: ["admin", "developer"] },
   {
     url: "/dashboard/schedule",
@@ -188,7 +189,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 /** Returns true if the user can access the given path based on their roles. */
 export function canAccess(path: string, userRoles: AppRole[], userId?: string): boolean {
-  if (path.replace(/\/$/, "") === "/dashboard/permissions") return isRoleOwnerIdentity(userId);
+  if (["/dashboard/permissions", "/dashboard/activity"].includes(path.replace(/\/$/, ""))) return isRoleOwnerIdentity(userId);
   // Developer (technical maintainer) has unrestricted access to every page.
   if (userRoles.includes("developer")) return true;
   // Always allow dashboard root
