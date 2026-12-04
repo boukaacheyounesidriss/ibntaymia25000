@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Clock, Delete, Lock, CheckCircle2, RefreshCw } from "lucide-react";
 
+import { ClassPermitsToday } from "@/components/ClassPermitsToday";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -140,6 +141,7 @@ function KioskPage() {
         </CardContent>
       </Card>
 
+      <ClassPermitsToday classId={ctx.class_id} className={ctx.class_name} />
       {ctx.slot && (
         <>
           <ScopeTabs value={scope} onChange={(v) => { setScopePick(v); setMarks({}); }} slotGroup={ctx.slot.group_label ?? "all"} />

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { CheckCircle2, Clock, Save, Users } from "lucide-react";
+import { ClassPermitsToday } from "@/components/ClassPermitsToday";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { friendlyError } from "@/lib/friendly-error";
@@ -193,6 +194,7 @@ function TeacherQuickAttendance() {
             </CardContent>
           </Card>
 
+          <ClassPermitsToday classId={slot.class_id} className={slot.classes?.name} />
           <ScopeTabs value={scope} onChange={(v) => { setScope(v); setMarks({}); }} slotGroup={slot.group_label} />
           {scope === "merged" && <p className="rounded-lg bg-accent/20 p-2 text-xs">حصة استثنائية: يُسجَّل حضور القسم كاملاً (غياب أستاذ الفوج الآخر مثلاً) وتُدوَّن ملاحظة للإدارة.</p>}
           {(scope === "g1" || scope === "g2") && unassigned > 0 && (

@@ -232,6 +232,20 @@
       "when": 1796113357741,
       "tag": "0032_audit_presence_attendance_reset",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796375974875,
+      "tag": "0033_digital_permits_and_justifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796375987699,
+      "tag": "0034_class_today_permits",
+      "breakpoints": true
     }
   ]
 }
