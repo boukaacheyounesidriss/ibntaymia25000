@@ -20,6 +20,7 @@ const MAP: Record<string, NavGroupId> = {
   "/dashboard/absence-report": "daily", "/dashboard/sms-alert": "daily", "/dashboard/entry-permits": "daily",
   "/dashboard/parent-phones": "daily", "/dashboard/gate-log": "daily", "/dashboard/weekly": "daily",
   "/dashboard/notifications": "daily",
+  "/dashboard/justifications": "daily", "/dashboard/justification-review": "daily", "/dashboard/my-permits": "daily",
   "/dashboard/legal-notices": "legal", "/dashboard/decisions": "legal", "/dashboard/behavior": "legal",
   "/dashboard/teachers": "pedagogy", "/dashboard/schedule": "pedagogy", "/dashboard/free-periods": "pedagogy",
   "/dashboard/substitutions": "pedagogy", "/dashboard/exams": "pedagogy", "/dashboard/meetings": "pedagogy",

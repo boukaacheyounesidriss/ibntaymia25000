@@ -48,3 +48,7 @@ use the editor.
 - Teacher review uses the database edit-count and time-limit settings and the authorized edit RPC; keep a zero time window unlimited and gate edits with the same capability as the database.
 - Attendance audit trail is written by database triggers into an owner-only log, and presence is a self-upserted heartbeat readable only by the owner — so authorship cannot be forged from the client.
 - Attendance reset runs only through the owner-or-granted `attendance.reset` database function with a typed confirmation word; admin roles need an explicit grant, keeping the destructive action owner-controlled.
+
+- Digital justification evidence stays private and immutable after submission; only the authorized review RPC may decide and excuse scoped records, with database-authored reviewers and audit events.
+- Query results persisted offline must be plain JSON data; medical evidence queries and owner activity data must opt out of shared browser persistence to prevent cache-induced crashes and private-data retention.
+- Digital permits use immutable database authorship and Algeria-local dates; class-scoped RPC reads serve teachers and class representatives, including after attendance is locked.

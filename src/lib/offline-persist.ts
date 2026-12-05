@@ -9,7 +9,7 @@ export function startOfflineSupport(queryClient: QueryClient): () => void {
   let unsub: () => void = () => {};
   try {
     const persister = createSyncStoragePersister({ storage: window.localStorage, key: "idaroom-cache", throttleTime: 2000 });
-    [unsub] = persistQueryClient({ queryClient: queryClient as never, persister, maxAge: 24 * 60 * 60 * 1000, buster: "v1" });
+    [unsub] = persistQueryClient({ queryClient: queryClient as never, persister, maxAge: 24 * 60 * 60 * 1000, buster: "v2-json-safe", dehydrateOptions: { shouldDehydrateQuery: (q) => q.state.status === "success" && q.meta?.["persist"] !== false && !String(q.queryKey[0]).startsWith("owner-") } });
   } catch {
     /* storage unavailable (private mode) — app still works online */
   }

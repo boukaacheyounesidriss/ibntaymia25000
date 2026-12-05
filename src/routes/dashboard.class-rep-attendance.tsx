@@ -102,6 +102,7 @@ function KioskPage() {
   if (locked || ctx.slot?.already_done) {
     return (
       <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
+        <ClassPermitsToday classId={ctx.class_id} className={ctx.class_name} />
         <CheckCircle2 className="h-16 w-16 text-primary" />
         <h1 className="font-display text-2xl">تم تسجيل حضور هذه الحصة</h1>
         <p className="text-muted-foreground">الشاشة مقفلة. تفتح تلقائياً في الحصة التالية.</p>

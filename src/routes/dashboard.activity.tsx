@@ -7,6 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
+import { activityName, auditSummary, summaryStudentId } from "@/lib/activity-data";
 
 export const Route = createFileRoute("/dashboard/activity")({
   component: ActivityPage,
@@ -22,10 +24,10 @@ const TABLE_LABEL: Record<string, string> = {
   entry_permits: "تصريح دخول",
   absence_justifications: "طلب تبرير",
 };
-const ACTION_LABEL: Record<string, string> = { insert: "تسجيل", update: "تعديل", delete: "حذف", reset: "تصفير الغياب" };
-const STATUS_LABEL: Record<string, string> = { present: "حاضر", absent: "غائب", late: "متأخر", excused: "بعذر" };
+const ACTION_LABEL: Record<string, string> = { insert: "تسجيل", update: "تعديل", delete: "حذف", reset: "تصفير الغياب", review: "قرار تبرير" };
+const STATUS_LABEL: Record<string, string> = { present: "حاضر", absent: "غائب", late: "متأخر", excused: "بعذر", approved: "مقبول", rejected: "مرفوض", needs_original: "مطلوب الأصل", pending: "قيد المراجعة" };
 
-const fmt = (iso: string) => new Date(iso).toLocaleString("ar-DZ", { dateStyle: "short", timeStyle: "medium" });
+const fmt = (iso: string) => Number.isNaN(Date.parse(iso)) ? "—" : new Date(iso).toLocaleString("ar-DZ", { dateStyle: "short", timeStyle: "medium" });
 const ago = (iso: string) => {
   const s = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
   return s < 60 ? "الآن" : s < 3600 ? `منذ ${Math.round(s / 60)} د` : `منذ ${Math.round(s / 3600)} سا`;
@@ -50,7 +52,7 @@ function ActivityPage() {
     queryFn: async () => {
       const { data, error } = await supabase.from("activity_audit_log").select("*").order("created_at", { ascending: false }).limit(300);
       if (error) throw error;
-      return (data ?? []) as unknown as Audit[];
+      return (data ?? []).map((r) => ({ ...r, summary: auditSummary(r.summary) })) as Audit[];
     },
   });
 
@@ -60,34 +62,34 @@ function ActivityPage() {
     audit.data?.forEach((a) => a.actor_id && s.add(a.actor_id));
     return [...s];
   }, [presence.data, audit.data]);
-  const studentIds = useMemo(() => [...new Set((audit.data ?? []).map((a) => a.summary?.student_id as string | undefined).filter(Boolean) as string[])], [audit.data]);
+  const studentIds = useMemo(() => [...new Set((audit.data ?? []).map((a) => summaryStudentId(a.summary)).filter(Boolean) as string[])], [audit.data]);
 
   const names = useQuery({
-    queryKey: ["owner-activity-names", userIds, studentIds],
+    queryKey: ["owner-activity-names-v2", userIds, studentIds],
     enabled: userIds.length + studentIds.length > 0,
     queryFn: async () => {
       const [p, s] = await Promise.all([
         userIds.length ? supabase.from("profiles").select("id, full_name").in("id", userIds) : Promise.resolve({ data: [] }),
         studentIds.length ? supabase.from("students").select("id, full_name").in("id", studentIds) : Promise.resolve({ data: [] }),
       ]);
-      const m = new Map<string, string>();
-      (p.data ?? []).forEach((r: { id: string; full_name: string | null }) => r.full_name && m.set(r.id, r.full_name));
-      (s.data ?? []).forEach((r: { id: string; full_name: string }) => m.set(r.id, r.full_name));
+      const m: Record<string, string> = {};
+      (p.data ?? []).forEach((r: { id: string; full_name: string | null }) => r.full_name && (m[r.id] = r.full_name));
+      (s.data ?? []).forEach((r: { id: string; full_name: string }) => m[r.id] = r.full_name);
       return m;
     },
   });
-  const nm = (id: string | null | undefined) => (id ? names.data?.get(id) ?? "حساب غير معروف" : "النظام");
+  const nm = (id: string | null | undefined) => activityName(names.data, id);
 
   const online = (presence.data ?? []).filter((p) => Date.now() - new Date(p.last_seen).getTime() < 3 * 60_000);
   const recent = (presence.data ?? []).filter((p) => !online.includes(p));
   const filtered = (audit.data ?? []).filter((a) => {
     if (!q.trim()) return true;
-    const text = `${nm(a.actor_id)} ${nm(a.summary?.student_id as string)} ${TABLE_LABEL[a.table_name] ?? ""} ${ACTION_LABEL[a.action] ?? ""}`;
+    const text = `${nm(a.actor_id)} ${nm(summaryStudentId(a.summary))} ${TABLE_LABEL[a.table_name] ?? ""} ${ACTION_LABEL[a.action] ?? ""}`;
     return text.includes(q.trim());
   });
 
   const describe = (a: Audit) => {
-    const s = a.summary ?? {};
+    const s = auditSummary(a.summary);
     if (a.action === "reset") return `حذف ${s.sessions ?? 0} حصة من ${s.from} إلى ${s.to}${s.class_id ? " لقسم محدد" : " لكل الأقسام"}`;
     const parts: string[] = [];
     if (s.student_id) parts.push(nm(s.student_id as string));
@@ -103,9 +105,10 @@ function ActivityPage() {
   return (
     <div className="space-y-6">
       <PageHeader title="النشاط الحي وسجل العمليات" description="خاص بصاحب المؤسسة: من متصل الآن، وماذا يفعل، ومن سجّل أو عدّل كل غياب." />
+      {(presence.error || audit.error || names.error) && <div className="rounded-md border border-destructive p-3 text-sm"><p>تعذّر تحميل بعض البيانات. لم تتغيّر صلاحيات حسابك.</p><Button variant="outline" onClick={() => { void presence.refetch(); void audit.refetch(); void names.refetch(); }}>إعادة المحاولة</Button></div>}
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
-          <CardHeader><CardTitle className="flex items-center gap-2 text-lg"><Activity className="h-5 w-5 text-green-600" /> متصلون الآن ({online.length})</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2 text-lg"><Activity className="h-5 w-5 text-primary" /> متصلون الآن ({online.length})</CardTitle></CardHeader>
           <CardContent className="space-y-2">
             {online.length === 0 && <p className="text-sm text-muted-foreground">لا يوجد أحد متصل حالياً.</p>}
             {online.map((p) => (

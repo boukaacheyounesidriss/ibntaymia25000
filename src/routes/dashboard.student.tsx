@@ -384,6 +384,10 @@ function StudentDashboard() {
         <StatCard icon={Flame} label={t("st.streak")} value={streak} />
       </div>
 
+      <div className="grid gap-2 sm:grid-cols-2">
+        <Button asChild variant="outline" className="min-h-11 h-auto whitespace-normal"><Link to="/dashboard/my-permits">{t("digital.permits_title")}</Link></Button>
+        <Button asChild variant="outline" className="min-h-11 h-auto whitespace-normal"><Link to="/dashboard/justifications">{t("digital.justifications_title")}</Link></Button>
+      </div>
       <Button asChild variant="outline" className="h-11 w-full whitespace-normal"><Link to="/dashboard/my-teachers"><BookOpen /> أساتذتي والدروس وأوقات الاستقبال</Link></Button>
       <Tabs defaultValue="overview" className="w-full">
         <TabsList className="flex w-full flex-wrap justify-start">

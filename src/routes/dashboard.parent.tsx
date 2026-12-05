@@ -383,6 +383,10 @@ function ParentDashboard() {
         }
       />
 
+      <div className="grid gap-2 sm:grid-cols-2">
+        <Button asChild variant="outline" className="min-h-11 h-auto whitespace-normal"><Link to="/dashboard/my-permits">{t("digital.permits_title")}</Link></Button>
+        <Button asChild variant="outline" className="min-h-11 h-auto whitespace-normal"><Link to="/dashboard/justifications">{t("digital.justifications_title")}</Link></Button>
+      </div>
       <Button asChild variant="outline" className="h-11 w-full whitespace-normal"><Link to="/dashboard/my-teachers"><BookOpen /> أساتذة أبنائي والدروس وأوقات الاستقبال والمواعيد</Link></Button>
       {/* ---- child selector ---- */}
       <Card>

@@ -51,11 +51,14 @@ import { Route as DashboardGuidanceRouteImport } from './routes/dashboard.guidan
 import { Route as DashboardHelpRouteImport } from './routes/dashboard.help'
 import { Route as DashboardImportRouteImport } from './routes/dashboard.import'
 import { Route as DashboardInboxRouteImport } from './routes/dashboard.inbox'
+import { Route as DashboardJustificationReviewRouteImport } from './routes/dashboard.justification-review'
+import { Route as DashboardJustificationsRouteImport } from './routes/dashboard.justifications'
 import { Route as DashboardLegalNoticesRouteImport } from './routes/dashboard.legal-notices'
 import { Route as DashboardLibraryRouteImport } from './routes/dashboard.library'
 import { Route as DashboardMeRouteImport } from './routes/dashboard.me'
 import { Route as DashboardMeetingsRouteImport } from './routes/dashboard.meetings'
 import { Route as DashboardMyAttendanceRouteImport } from './routes/dashboard.my-attendance'
+import { Route as DashboardMyPermitsRouteImport } from './routes/dashboard.my-permits'
 import { Route as DashboardMySessionsRouteImport } from './routes/dashboard.my-sessions'
 import { Route as DashboardMyTeachersRouteImport } from './routes/dashboard.my-teachers'
 import { Route as DashboardNotificationsRouteImport } from './routes/dashboard.notifications'
@@ -297,6 +300,17 @@ const DashboardInboxRoute = DashboardInboxRouteImport.update({
   path: '/inbox',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardJustificationReviewRoute =
+  DashboardJustificationReviewRouteImport.update({
+    id: '/justification-review',
+    path: '/justification-review',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardJustificationsRoute = DashboardJustificationsRouteImport.update({
+  id: '/justifications',
+  path: '/justifications',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardLegalNoticesRoute = DashboardLegalNoticesRouteImport.update({
   id: '/legal-notices',
   path: '/legal-notices',
@@ -320,6 +334,11 @@ const DashboardMeetingsRoute = DashboardMeetingsRouteImport.update({
 const DashboardMyAttendanceRoute = DashboardMyAttendanceRouteImport.update({
   id: '/my-attendance',
   path: '/my-attendance',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardMyPermitsRoute = DashboardMyPermitsRouteImport.update({
+  id: '/my-permits',
+  path: '/my-permits',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardMySessionsRoute = DashboardMySessionsRouteImport.update({
@@ -506,11 +525,14 @@ export interface FileRoutesByFullPath {
   '/dashboard/help': typeof DashboardHelpRoute
   '/dashboard/import': typeof DashboardImportRoute
   '/dashboard/inbox': typeof DashboardInboxRoute
+  '/dashboard/justification-review': typeof DashboardJustificationReviewRoute
+  '/dashboard/justifications': typeof DashboardJustificationsRoute
   '/dashboard/legal-notices': typeof DashboardLegalNoticesRoute
   '/dashboard/library': typeof DashboardLibraryRoute
   '/dashboard/me': typeof DashboardMeRoute
   '/dashboard/meetings': typeof DashboardMeetingsRoute
   '/dashboard/my-attendance': typeof DashboardMyAttendanceRoute
+  '/dashboard/my-permits': typeof DashboardMyPermitsRoute
   '/dashboard/my-sessions': typeof DashboardMySessionsRoute
   '/dashboard/my-teachers': typeof DashboardMyTeachersRoute
   '/dashboard/notifications': typeof DashboardNotificationsRoute
@@ -582,11 +604,14 @@ export interface FileRoutesByTo {
   '/dashboard/help': typeof DashboardHelpRoute
   '/dashboard/import': typeof DashboardImportRoute
   '/dashboard/inbox': typeof DashboardInboxRoute
+  '/dashboard/justification-review': typeof DashboardJustificationReviewRoute
+  '/dashboard/justifications': typeof DashboardJustificationsRoute
   '/dashboard/legal-notices': typeof DashboardLegalNoticesRoute
   '/dashboard/library': typeof DashboardLibraryRoute
   '/dashboard/me': typeof DashboardMeRoute
   '/dashboard/meetings': typeof DashboardMeetingsRoute
   '/dashboard/my-attendance': typeof DashboardMyAttendanceRoute
+  '/dashboard/my-permits': typeof DashboardMyPermitsRoute
   '/dashboard/my-sessions': typeof DashboardMySessionsRoute
   '/dashboard/my-teachers': typeof DashboardMyTeachersRoute
   '/dashboard/notifications': typeof DashboardNotificationsRoute
@@ -660,11 +685,14 @@ export interface FileRoutesById {
   '/dashboard/help': typeof DashboardHelpRoute
   '/dashboard/import': typeof DashboardImportRoute
   '/dashboard/inbox': typeof DashboardInboxRoute
+  '/dashboard/justification-review': typeof DashboardJustificationReviewRoute
+  '/dashboard/justifications': typeof DashboardJustificationsRoute
   '/dashboard/legal-notices': typeof DashboardLegalNoticesRoute
   '/dashboard/library': typeof DashboardLibraryRoute
   '/dashboard/me': typeof DashboardMeRoute
   '/dashboard/meetings': typeof DashboardMeetingsRoute
   '/dashboard/my-attendance': typeof DashboardMyAttendanceRoute
+  '/dashboard/my-permits': typeof DashboardMyPermitsRoute
   '/dashboard/my-sessions': typeof DashboardMySessionsRoute
   '/dashboard/my-teachers': typeof DashboardMyTeachersRoute
   '/dashboard/notifications': typeof DashboardNotificationsRoute
@@ -739,11 +767,14 @@ export interface FileRouteTypes {
     | '/dashboard/help'
     | '/dashboard/import'
     | '/dashboard/inbox'
+    | '/dashboard/justification-review'
+    | '/dashboard/justifications'
     | '/dashboard/legal-notices'
     | '/dashboard/library'
     | '/dashboard/me'
     | '/dashboard/meetings'
     | '/dashboard/my-attendance'
+    | '/dashboard/my-permits'
     | '/dashboard/my-sessions'
     | '/dashboard/my-teachers'
     | '/dashboard/notifications'
@@ -815,11 +846,14 @@ export interface FileRouteTypes {
     | '/dashboard/help'
     | '/dashboard/import'
     | '/dashboard/inbox'
+    | '/dashboard/justification-review'
+    | '/dashboard/justifications'
     | '/dashboard/legal-notices'
     | '/dashboard/library'
     | '/dashboard/me'
     | '/dashboard/meetings'
     | '/dashboard/my-attendance'
+    | '/dashboard/my-permits'
     | '/dashboard/my-sessions'
     | '/dashboard/my-teachers'
     | '/dashboard/notifications'
@@ -892,11 +926,14 @@ export interface FileRouteTypes {
     | '/dashboard/help'
     | '/dashboard/import'
     | '/dashboard/inbox'
+    | '/dashboard/justification-review'
+    | '/dashboard/justifications'
     | '/dashboard/legal-notices'
     | '/dashboard/library'
     | '/dashboard/me'
     | '/dashboard/meetings'
     | '/dashboard/my-attendance'
+    | '/dashboard/my-permits'
     | '/dashboard/my-sessions'
     | '/dashboard/my-teachers'
     | '/dashboard/notifications'
@@ -1244,6 +1281,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardInboxRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/justification-review': {
+      id: '/dashboard/justification-review'
+      path: '/justification-review'
+      fullPath: '/dashboard/justification-review'
+      preLoaderRoute: typeof DashboardJustificationReviewRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/justifications': {
+      id: '/dashboard/justifications'
+      path: '/justifications'
+      fullPath: '/dashboard/justifications'
+      preLoaderRoute: typeof DashboardJustificationsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/legal-notices': {
       id: '/dashboard/legal-notices'
       path: '/legal-notices'
@@ -1277,6 +1328,13 @@ declare module '@tanstack/react-router' {
       path: '/my-attendance'
       fullPath: '/dashboard/my-attendance'
       preLoaderRoute: typeof DashboardMyAttendanceRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/my-permits': {
+      id: '/dashboard/my-permits'
+      path: '/my-permits'
+      fullPath: '/dashboard/my-permits'
+      preLoaderRoute: typeof DashboardMyPermitsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/my-sessions': {
@@ -1518,11 +1576,14 @@ interface DashboardRouteChildren {
   DashboardHelpRoute: typeof DashboardHelpRoute
   DashboardImportRoute: typeof DashboardImportRoute
   DashboardInboxRoute: typeof DashboardInboxRoute
+  DashboardJustificationReviewRoute: typeof DashboardJustificationReviewRoute
+  DashboardJustificationsRoute: typeof DashboardJustificationsRoute
   DashboardLegalNoticesRoute: typeof DashboardLegalNoticesRoute
   DashboardLibraryRoute: typeof DashboardLibraryRoute
   DashboardMeRoute: typeof DashboardMeRoute
   DashboardMeetingsRoute: typeof DashboardMeetingsRoute
   DashboardMyAttendanceRoute: typeof DashboardMyAttendanceRoute
+  DashboardMyPermitsRoute: typeof DashboardMyPermitsRoute
   DashboardMySessionsRoute: typeof DashboardMySessionsRoute
   DashboardMyTeachersRoute: typeof DashboardMyTeachersRoute
   DashboardNotificationsRoute: typeof DashboardNotificationsRoute
@@ -1578,11 +1639,14 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardHelpRoute: DashboardHelpRoute,
   DashboardImportRoute: DashboardImportRoute,
   DashboardInboxRoute: DashboardInboxRoute,
+  DashboardJustificationReviewRoute: DashboardJustificationReviewRoute,
+  DashboardJustificationsRoute: DashboardJustificationsRoute,
   DashboardLegalNoticesRoute: DashboardLegalNoticesRoute,
   DashboardLibraryRoute: DashboardLibraryRoute,
   DashboardMeRoute: DashboardMeRoute,
   DashboardMeetingsRoute: DashboardMeetingsRoute,
   DashboardMyAttendanceRoute: DashboardMyAttendanceRoute,
+  DashboardMyPermitsRoute: DashboardMyPermitsRoute,
   DashboardMySessionsRoute: DashboardMySessionsRoute,
   DashboardMyTeachersRoute: DashboardMyTeachersRoute,
   DashboardNotificationsRoute: DashboardNotificationsRoute,
