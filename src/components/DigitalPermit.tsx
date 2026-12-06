@@ -27,7 +27,7 @@ export function DigitalPermit({ p }: { p: DigitalPermitData }) {
         <Badge className="shrink-0">{t("digital.permit_number", { number: p.daily_no })}</Badge>
       </div>
       <p>{t("digital.student")}: <b>{p.student_name}</b>{p.class_name ? <> — <b>{p.class_name}</b></> : null}</p>
-      <p>{t("digital.absence_date")}: <span dir="ltr">{p.permit_date}</span> — {t("digital.entry_time")}: <span dir="ltr">{time(p.entry_time)}</span>{p.period ? ` — ${t("digital.period")} ${p.period}` : ""}</p>
+      <p>{t("digital.permit_date")}: <span dir="ltr">{p.permit_date}</span> — {t("digital.entry_time")}: <span dir="ltr">{time(p.entry_time)}</span>{p.period ? ` — ${t("digital.period")} ${p.period}` : ""}</p>
       <p>{t("digital.permit_kind")}: {t(p.kind === "late" ? "digital.late" : "digital.permit_absence")}</p>
       <Badge className="h-auto max-w-full whitespace-normal break-words text-start" variant={p.justified ? "secondary" : "destructive"}>{p.justified ? t("digital.justified", { reason: p.reason ?? "" }) : t("digital.entry_unjustified")}</Badge>
       <p className="flex items-center gap-1 pt-1 text-xs text-muted-foreground"><BadgeCheck className="h-4 w-4 text-primary" /> {t("digital.official_permit")}</p>

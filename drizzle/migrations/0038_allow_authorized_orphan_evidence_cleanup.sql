@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "justif files delete" ON storage.objects;
+CREATE POLICY "justif files delete" ON storage.objects FOR DELETE TO authenticated USING (bucket_id='justification-files' AND (owner_id=(select auth.uid())::text OR (select public.is_management((select auth.uid())))) AND NOT public.evidence_is_attached(name));

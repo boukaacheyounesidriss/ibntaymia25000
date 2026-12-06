@@ -525,6 +525,7 @@
     "justified": "Excused: {{reason}}",
     "entry_unjustified": "Unexcused — entry allowed",
     "official_permit": "Officially issued by the school — recorded and immutable",
-    "class_permits": "Today’s class entry permits ({{count}})"
+    "class_permits": "Today’s class entry permits ({{count}})",
+    "permit_date": "Permit date"
   }
 }

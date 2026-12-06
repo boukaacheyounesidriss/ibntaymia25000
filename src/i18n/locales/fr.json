@@ -525,6 +525,7 @@
     "justified": "Justifié : {{reason}}",
     "entry_unjustified": "Non justifié — entrée autorisée",
     "official_permit": "Délivré officiellement par l’établissement — enregistré et non modifiable",
-    "class_permits": "Billets d’entrée du jour pour cette classe ({{count}})"
+    "class_permits": "Billets d’entrée du jour pour cette classe ({{count}})",
+    "permit_date": "Date du billet"
   }
 }
