@@ -1060,6 +1060,42 @@ export type Database = {
           },
         ]
       }
+      legal_threshold_events: {
+        Row: {
+          academic_year: string
+          created_at: string
+          id: string
+          level: number
+          student_id: string
+          unjustified_days: number
+        }
+        ComputedFields: never
+        Insert: {
+          academic_year: string
+          created_at?: string
+          id?: string
+          level: number
+          student_id: string
+          unjustified_days: number
+        }
+        Update: {
+          academic_year?: string
+          created_at?: string
+          id?: string
+          level?: number
+          student_id?: string
+          unjustified_days?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legal_threshold_events_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       library_items: {
         Row: {
           author: string | null
@@ -2329,6 +2365,7 @@ export type Database = {
           student_name: string
         }[]
       }
+      evidence_is_attached: { Args: { _path: string }; Returns: boolean }
       gen_claim_code: { Args: Record<PropertyKey, never>; Returns: string }
       get_overview_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       get_user_roles: {

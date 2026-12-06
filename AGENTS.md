@@ -52,3 +52,6 @@ use the editor.
 - Digital justification evidence stays private and immutable after submission; only the authorized review RPC may decide and excuse scoped records, with database-authored reviewers and audit events.
 - Query results persisted offline must be plain JSON data; medical evidence queries and owner activity data must opt out of shared browser persistence to prevent cache-induced crashes and private-data retention.
 - Digital permits use immutable database authorship and Algeria-local dates; class-scoped RPC reads serve teachers and class representatives, including after attendance is locked.
+
+- Entry-permit broadcasts carry no row data and use private per-account topics authorized by the database; clients refetch scoped reads and retain polling as a fallback.
+- Absence-threshold alerts deduplicate by student, configured academic year and threshold; they are informational and never create a legal notice or change enrollment automatically.

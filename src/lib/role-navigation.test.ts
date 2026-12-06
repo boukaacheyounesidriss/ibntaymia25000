@@ -20,3 +20,9 @@ describe("digital advisor navigation", () => {
     expect(canAccess("/dashboard/data", ["digital_advisor"])).toBe(false);
   });
 });
+
+describe("digital workflow navigation", () => {
+ it("lets students and parents submit documents but not review them", () => { expect(canAccess("/dashboard/justifications", ["student"])).toBe(true); expect(canAccess("/dashboard/justifications", ["parent"])).toBe(true); expect(canAccess("/dashboard/justification-review", ["parent"])).toBe(false); expect(canAccess("/dashboard/justification-review", ["student"])).toBe(false); });
+ it("lets the class representative view permits without reviewing documents", () => { expect(canAccess("/dashboard/my-permits", ["class_rep"])).toBe(true); expect(canAccess("/dashboard/justification-review", ["class_rep"])).toBe(false); });
+ it("allows supervisors to review without gaining the owner audit page", () => { expect(canAccess("/dashboard/justification-review", ["supervisor"])).toBe(true); expect(canAccess("/dashboard/activity", ["supervisor"], "another-user")).toBe(false); });
+});

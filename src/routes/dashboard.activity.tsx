@@ -12,7 +12,7 @@ import { activityName, auditSummary, summaryStudentId } from "@/lib/activity-dat
 
 export const Route = createFileRoute("/dashboard/activity")({
   component: ActivityPage,
-  head: () => ({ meta: [{ title: "النشاط الحي وسجل العمليات — إداروم" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "النشاط الحي وسجل العمليات — إداروم" }, { name: "description", content: "متابعة الحسابات النشطة وسجل عمليات الحضور الموثق لصاحب المؤسسة." }, { property: "og:title", content: "النشاط الحي وسجل العمليات — إداروم" }, { property: "og:description", content: "متابعة الحسابات النشطة وسجل العمليات الموثق في إداروم." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
 });
 
 type Presence = { user_id: string; last_seen: string; current_path: string | null; user_agent: string | null };
