@@ -260,3 +260,6 @@
 - [ ] إشعارات الهاتف — تتطلب ربط خدمة إرسال إشعارات
 - [ ] الترجمة الشاملة للشاشات السابقة
 - [ ] التحقق من عتبات الإنذارات القانونية والتنبيهات
+
+## New workspace integrations
+- [ ] Connect Google Search Console afresh in the current workspace; do not reuse previous-workspace connections
