@@ -16,6 +16,7 @@ import { useTranslation } from "react-i18next";
 import { CommandSearch } from "@/components/CommandSearch";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { DesktopAutoBackup } from "@/components/DesktopKit";
+import { PushOptIn } from "@/components/PushOptIn";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -119,6 +120,7 @@ function DashboardLayout() {
             </div>
           </header>
           <main className="min-w-0 max-w-full flex-1 overflow-x-hidden p-4 pb-24 sm:p-5 sm:pb-24 md:p-8">
+            <PushOptIn />
             <Outlet />
           </main>
         </div>

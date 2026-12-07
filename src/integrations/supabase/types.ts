@@ -1419,6 +1419,77 @@ export type Database = {
         }
         Relationships: []
       }
+      push_broadcasts: {
+        Row: {
+          audience: NonNullable<Json>
+          body: string
+          created_at: string
+          delivered: number
+          devices: number
+          failed: number
+          id: string
+          link: string | null
+          recipients: number
+          sender_id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience: NonNullable<Json>
+          body: string
+          created_at?: string
+          delivered?: number
+          devices?: number
+          failed?: number
+          id?: string
+          link?: string | null
+          recipients?: number
+          sender_id: string
+          title: string
+        }
+        Update: {
+          audience?: NonNullable<Json>
+          body?: string
+          created_at?: string
+          delivered?: number
+          devices?: number
+          failed?: number
+          id?: string
+          link?: string | null
+          recipients?: number
+          sender_id?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      push_tokens: {
+        Row: {
+          created_at: string
+          id: string
+          last_seen_at: string
+          token: string
+          user_agent: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          last_seen_at?: string
+          token: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_seen_at?: string
+          token?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       rfid_cards: {
         Row: {
           assigned_at: string | null
