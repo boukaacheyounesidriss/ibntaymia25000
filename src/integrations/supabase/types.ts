@@ -2389,6 +2389,7 @@ export type Database = {
       }
       is_management: { Args: { _uid: string }; Returns: boolean }
       is_role_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_staff: { Args: { _uid: string }; Returns: boolean }
       issue_claim_tokens: {
         Args: { _class?: string; _kind: string }
         Returns: number
@@ -2439,6 +2440,10 @@ export type Database = {
         }[]
       }
       my_display_name: { Args: Record<PropertyKey, never>; Returns: string }
+      my_family_class_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       owner_set_account_roles: {
         Args: {
           _roles: Database["public"]["Enums"]["app_role"][]

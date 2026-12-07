@@ -274,6 +274,13 @@
       "when": 1796538929166,
       "tag": "0038_allow_authorized_orphan_evidence_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796630364309,
+      "tag": "0039_scope_open_read_policies",
+      "breakpoints": true
     }
   ]
 }
