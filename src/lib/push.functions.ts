@@ -23,21 +23,30 @@ export const sendPushBroadcast = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: allowed } = await context.supabase.rpc("is_management", { _uid: context.userId });
     if (allowed !== true) throw new Error("Forbidden");
+    const lovableKey = process.env["LOVABLE_API_KEY"];
+    const connKey = process.env["FIREBASE_MESSAGING_API_KEY"];
+    if (!lovableKey || !connKey) throw new Error("Push service is not configured");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { resolveAudience, sendToTokens } = await import("./push.server");
     const userIds = await resolveAudience(supabaseAdmin, data.audience);
     const tokens: Array<{ id: string; token: string }> = [];
     for (let i = 0; i < userIds.length; i += 200) {
-      const { data: rows, error } = await supabaseAdmin.from("push_tokens").select("id,token").in("user_id", userIds.slice(i, i + 200));
-      if (error) throw error;
-      tokens.push(...(rows ?? []));
+      for (let from = 0; ; from += 1000) {
+        const { data: rows, error } = await supabaseAdmin.from("push_tokens").select("id,token").in("user_id", userIds.slice(i, i + 200)).order("id").range(from, from + 999);
+        if (error) throw error;
+        tokens.push(...(rows ?? []));
+        if (!rows || rows.length < 1000) break;
+      }
     }
     const origin = new URL(getRequest().url).origin;
     const link = `${origin}${data.path ?? "/dashboard"}`;
-    const result = tokens.length ? await sendToTokens(supabaseAdmin, tokens, { title: data.title, body: data.body, link }) : { delivered: 0, failed: 0 };
-    await supabaseAdmin.from("push_broadcasts").insert({
+    const { data: receipt, error: receiptError } = await supabaseAdmin.from("push_broadcasts").insert({
       sender_id: context.userId, title: data.title, body: data.body, link: data.path ?? "/dashboard",
-      audience: data.audience, recipients: userIds.length, devices: tokens.length, ...result,
-    });
+      audience: data.audience, recipients: userIds.length, devices: tokens.length,
+    }).select("id").single();
+    if (receiptError || !receipt) throw new Error("Could not record broadcast");
+    const result = tokens.length ? await sendToTokens(supabaseAdmin, tokens, { title: data.title, body: data.body, link }, { lovableKey, connKey }) : { delivered: 0, failed: 0 };
+    const { error: updateError } = await supabaseAdmin.from("push_broadcasts").update(result).eq("id", receipt.id);
+    if (updateError) throw new Error("Could not record delivery result");
     return { recipients: userIds.length, devices: tokens.length, ...result };
   });

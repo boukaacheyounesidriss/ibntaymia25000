@@ -12,6 +12,8 @@ describe("push audience", () => {
   it("rejects external links and empty audiences", () => {
     expect(broadcastSchema.safeParse({ title: "x", body: "y", path: "//evil.com", audience: { kind: "all" } }).success).toBe(false);
     expect(broadcastSchema.safeParse({ title: "x", body: "y", audience: { kind: "roles", roles: [] } }).success).toBe(false);
+    expect(broadcastSchema.safeParse({ title: "x", body: "y", path: "/\\evil.com", audience: { kind: "all" } }).success).toBe(false);
+    expect(broadcastSchema.safeParse({ title: "x", body: "y", audience: { kind: "classes", classIds: [], include: ["parents"] } }).success).toBe(false);
   });
   it("drops only unregistered device tokens", () => {
     expect(isStaleTokenError(404, "")).toBe(true);

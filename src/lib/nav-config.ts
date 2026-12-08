@@ -15,6 +15,7 @@ export const NAV_ITEMS: NavItem[] = [
   { url: "/dashboard/sms-alert", labelKey: "nav.notifications", roles: ["admin", "director", "supervisor", "digital_advisor"] },
   { url: "/dashboard", labelKey: "nav.dashboard" },
   { url: "/dashboard/inbox", labelKey: "nav.inbox" },
+  { url: "/dashboard/push-preferences", labelKey: "nav.push_preferences" },
   { url: "/dashboard/scan", labelKey: "nav.quick_scan", roles: ["admin", "director", "supervisor", "digital_advisor", "teacher", "gate_monitor"] },
   { url: "/dashboard/class-rep-attendance", labelKey: "nav.class_kiosk", roles: ["class_rep", "class_rep_deputy"] },
   { url: "/dashboard/parent-phones", labelKey: "nav.parent_phones", roles: ["admin", "director", "supervisor", "digital_advisor"] },

@@ -73,8 +73,12 @@ export function useAuth(): AuthState & {
   }, [loadRoles]);
 
   const signOut = useCallback(async () => {
+    if (session?.user && localStorage.getItem(`push-active:${session.user.id}`) === "yes") {
+      const { disablePush } = await import("./push-client");
+      await disablePush(session.user.id);
+    }
     await supabase.auth.signOut();
-  }, []);
+  }, [session?.user]);
 
   const refresh = useCallback(async () => {
     if (session?.user) await loadRoles(session.user);

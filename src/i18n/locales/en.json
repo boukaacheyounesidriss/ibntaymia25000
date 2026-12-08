@@ -62,7 +62,8 @@
     "justifications": "Digital justifications",
     "justification_review": "Review digital justifications",
     "my_permits": "Digital entry permits",
-    "push_broadcast": "Push notifications"
+    "push_broadcast": "Push notifications",
+    "push_preferences": "My phone notifications"
   },
   "landing": {
     "hero_title": "Smart, secure school management — works offline",
@@ -539,7 +540,7 @@
     "denied": "Notifications are blocked. Allow them in the browser's site settings.",
     "unsupported": "This browser does not support phone notifications.",
     "new_tab": "Open the app in its own tab or from the published link to turn on notifications.",
-    "ios_install": "On iPhone: add the app to the Home Screen, then open it from the icon.",
+    "ios_install": "On iPhone (iOS 16.4 or later): add the app to the Home Screen, then open it from the icon.",
     "not_configured": "The notification service is not set up yet.",
     "failed": "Could not turn on notifications, try again.",
     "page_title": "Broadcast notifications",
@@ -557,7 +558,7 @@
     "teachers": "Teachers",
     "send": "Send notification",
     "sending": "Sending…",
-    "sent": "Delivered to {{delivered}} of {{devices}} devices ({{recipients}} users)",
+    "sent": "The notification service accepted {{delivered}} of {{devices}} device sends ({{recipients}} users).",
     "no_devices": "None of these recipients has turned on notifications yet.",
     "history": "Recent notifications",
     "empty": "No notifications sent yet.",
@@ -573,6 +574,11 @@
     "role_gate_monitor": "Gate staff",
     "role_class_rep": "Class reps",
     "role_class_rep_deputy": "Deputy class reps",
-    "role_developer": "Developer"
+    "role_developer": "Developer",
+    "preferences": "My phone notifications",
+    "failure_count": "Failed to send to {{n}} devices.",
+    "send_failed": "Could not send the notification. Check your connection and try again.",
+    "disable": "Turn off on this device",
+    "disabled": "Notifications turned off on this device"
   }
 }

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import { isStaleTokenError, uniqueUserIds, type Audience } from "./push-audience";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/firebase_messaging";
@@ -14,37 +15,34 @@ async function pageAll<T>(fetchPage: (from: number, to: number) => PromiseLike<{
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Admin = SupabaseClient<any>;
+type Admin = SupabaseClient<Database>;
 
 export async function resolveAudience(admin: Admin, a: Audience): Promise<string[]> {
   if (a.kind === "all") {
-    const rows = await pageAll<{ user_id: string }>((f, t) => admin.from("user_roles").select("user_id").range(f, t));
-    return uniqueUserIds(rows.map((r) => r.user_id));
+    const rows = await pageAll<{ id: string }>((f, t) => admin.from("profiles").select("id").order("id").range(f, t));
+    return uniqueUserIds(rows.map((r) => r.id));
   }
   if (a.kind === "roles") {
     const rows = await pageAll<{ user_id: string }>((f, t) =>
-      admin.from("user_roles").select("user_id").in("role", a.roles).range(f, t));
+      admin.from("user_roles").select("user_id").in("role", a.roles).order("id").range(f, t));
     return uniqueUserIds(rows.map((r) => r.user_id));
   }
   const ids: Array<string | null> = [];
   if (a.include.includes("students") || a.include.includes("parents")) {
     const students = await pageAll<{ id: string; user_id: string | null }>((f, t) =>
-      admin.from("students").select("id,user_id").in("class_id", a.classIds).range(f, t));
+      admin.from("students").select("id,user_id").in("class_id", a.classIds).order("id").range(f, t));
     if (a.include.includes("students")) ids.push(...students.map((s) => s.user_id));
     if (a.include.includes("parents") && students.length) {
       const sids = students.map((s) => s.id);
       for (let i = 0; i < sids.length; i += 200) {
-        const { data, error } = await admin.from("parent_student").select("parent_user_id").in("student_id", sids.slice(i, i + 200));
-        if (error) throw error;
-        ids.push(...(data ?? []).map((p: { parent_user_id: string | null }) => p.parent_user_id));
+        const parents = await pageAll<{ parent_user_id: string }>((f, t) => admin.from("parent_student").select("parent_user_id").in("student_id", sids.slice(i, i + 200)).order("id").range(f, t));
+        ids.push(...parents.map((p) => p.parent_user_id));
       }
     }
   }
   if (a.include.includes("teachers")) {
-    const { data, error } = await admin.from("class_teachers").select("teacher_id").in("class_id", a.classIds);
-    if (error) throw error;
-    ids.push(...(data ?? []).map((r: { teacher_id: string | null }) => r.teacher_id));
+    const teachers = await pageAll<{ teacher_id: string }>((f, t) => admin.from("class_teachers").select("teacher_id").in("class_id", a.classIds).order("id").range(f, t));
+    ids.push(...teachers.map((r) => r.teacher_id));
   }
   return uniqueUserIds(ids);
 }
@@ -53,17 +51,17 @@ export async function sendToTokens(
   admin: Admin,
   tokens: Array<{ id: string; token: string }>,
   msg: { title: string; body: string; link: string },
+  credentials: { lovableKey: string; connKey: string },
 ): Promise<{ delivered: number; failed: number }> {
-  const lovableKey = process.env["LOVABLE_API_KEY"];
-  const connKey = process.env["FIREBASE_MESSAGING_API_KEY"];
-  if (!lovableKey || !connKey) throw new Error("Push service is not configured");
+  const { lovableKey, connKey } = credentials;
   let delivered = 0;
   let failed = 0;
   const stale: string[] = [];
-  for (let i = 0; i < tokens.length; i += 25) {
-    await Promise.all(tokens.slice(i, i + 25).map(async (t) => {
+  for (let i = 0; i < tokens.length; i += 6) {
+    await Promise.all(tokens.slice(i, i + 6).map(async (t) => {
       const res = await fetch(`${GATEWAY_URL}/v1/projects/_/messages:send`, {
         method: "POST",
+        signal: AbortSignal.timeout(20_000),
         headers: { Authorization: `Bearer ${lovableKey}`, "X-Connection-Api-Key": connKey, "Content-Type": "application/json" },
         body: JSON.stringify({
           message: {

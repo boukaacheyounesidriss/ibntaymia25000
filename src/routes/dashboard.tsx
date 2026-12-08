@@ -120,7 +120,7 @@ function DashboardLayout() {
             </div>
           </header>
           <main className="min-w-0 max-w-full flex-1 overflow-x-hidden p-4 pb-24 sm:p-5 sm:pb-24 md:p-8">
-            <PushOptIn />
+            {path !== "/dashboard/push-preferences" && <PushOptIn />}
             <Outlet />
           </main>
         </div>

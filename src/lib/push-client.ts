@@ -1,5 +1,6 @@
 import { initializeApp, getApps } from "firebase/app";
-import { getMessaging, getToken, isSupported } from "firebase/messaging";
+import { deleteToken, getMessaging, getToken, isSupported, onMessage, type MessagePayload } from "firebase/messaging";
+import { supabase } from "@/integrations/supabase/client";
 
 const appId = import.meta.env.VITE_LOVABLE_CONNECTOR_FIREBASE_MESSAGING_APP_ID as string | undefined;
 const vapidKey = import.meta.env.VITE_LOVABLE_CONNECTOR_FIREBASE_MESSAGING_VAPID_KEY as string | undefined;
@@ -40,4 +41,22 @@ export async function enablePush(): Promise<PushResult> {
   const app = getApps()[0] ?? initializeApp(firebaseConfig);
   const token = await getToken(getMessaging(app), { vapidKey, serviceWorkerRegistration });
   return token ? { status: "registered", token } : { status: "denied" };
+}
+
+export async function disablePush(userId: string): Promise<void> {
+  if (localStorage.getItem(`push-active:${userId}`) !== "yes") return;
+  if (!(await isSupported())) return;
+  const registration = await navigator.serviceWorker.getRegistration("/firebase-cloud-messaging-push-scope");
+  if (!registration || !vapidKey) return;
+  const messaging = getMessaging(getApps()[0] ?? initializeApp(firebaseConfig));
+  const token = await getToken(messaging, { vapidKey, serviceWorkerRegistration: registration });
+  const { error } = await supabase.from("push_tokens").delete().eq("token", token).eq("user_id", userId);
+  if (error) throw new Error("Could not remove device");
+  await deleteToken(messaging);
+  localStorage.removeItem(`push-active:${userId}`);
+}
+
+export async function listenToForegroundPush(handler: (payload: MessagePayload) => void) {
+  if (!(await isSupported()) || !firebaseConfig.apiKey || !appId) return () => {};
+  return onMessage(getMessaging(getApps()[0] ?? initializeApp(firebaseConfig)), handler);
 }

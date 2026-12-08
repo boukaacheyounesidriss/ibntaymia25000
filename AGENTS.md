@@ -55,3 +55,4 @@ use the editor.
 
 - Entry-permit broadcasts carry no row data and use private per-account topics authorized by the database; clients refetch scoped reads and retain polling as a fallback.
 - Absence-threshold alerts deduplicate by student, configured academic year and threshold; they are informational and never create a legal notice or change enrollment automatically.
+- Push uses a separate FCM worker scope; authenticated device registration binds tokens to the session and management-authorized sends resolve audiences server-side with at most six outbound requests, preserving offline caching and preventing client-selected recipients from bypassing authorization.

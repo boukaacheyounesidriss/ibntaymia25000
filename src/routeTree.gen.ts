@@ -67,6 +67,8 @@ import { Route as DashboardParentRouteImport } from './routes/dashboard.parent'
 import { Route as DashboardParentPhonesRouteImport } from './routes/dashboard.parent-phones'
 import { Route as DashboardPermissionsRouteImport } from './routes/dashboard.permissions'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard.profile'
+import { Route as DashboardPushBroadcastRouteImport } from './routes/dashboard.push-broadcast'
+import { Route as DashboardPushPreferencesRouteImport } from './routes/dashboard.push-preferences'
 import { Route as DashboardReportsRouteImport } from './routes/dashboard.reports'
 import { Route as DashboardScanRouteImport } from './routes/dashboard.scan'
 import { Route as DashboardScheduleRouteImport } from './routes/dashboard.schedule'
@@ -381,6 +383,17 @@ const DashboardProfileRoute = DashboardProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardPushBroadcastRoute = DashboardPushBroadcastRouteImport.update({
+  id: '/push-broadcast',
+  path: '/push-broadcast',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardPushPreferencesRoute =
+  DashboardPushPreferencesRouteImport.update({
+    id: '/push-preferences',
+    path: '/push-preferences',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardReportsRoute = DashboardReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
@@ -541,6 +554,8 @@ export interface FileRoutesByFullPath {
   '/dashboard/parent-phones': typeof DashboardParentPhonesRoute
   '/dashboard/permissions': typeof DashboardPermissionsRoute
   '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/push-broadcast': typeof DashboardPushBroadcastRoute
+  '/dashboard/push-preferences': typeof DashboardPushPreferencesRoute
   '/dashboard/reports': typeof DashboardReportsRoute
   '/dashboard/scan': typeof DashboardScanRoute
   '/dashboard/schedule': typeof DashboardScheduleRoute
@@ -620,6 +635,8 @@ export interface FileRoutesByTo {
   '/dashboard/parent-phones': typeof DashboardParentPhonesRoute
   '/dashboard/permissions': typeof DashboardPermissionsRoute
   '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/push-broadcast': typeof DashboardPushBroadcastRoute
+  '/dashboard/push-preferences': typeof DashboardPushPreferencesRoute
   '/dashboard/reports': typeof DashboardReportsRoute
   '/dashboard/scan': typeof DashboardScanRoute
   '/dashboard/schedule': typeof DashboardScheduleRoute
@@ -701,6 +718,8 @@ export interface FileRoutesById {
   '/dashboard/parent-phones': typeof DashboardParentPhonesRoute
   '/dashboard/permissions': typeof DashboardPermissionsRoute
   '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/push-broadcast': typeof DashboardPushBroadcastRoute
+  '/dashboard/push-preferences': typeof DashboardPushPreferencesRoute
   '/dashboard/reports': typeof DashboardReportsRoute
   '/dashboard/scan': typeof DashboardScanRoute
   '/dashboard/schedule': typeof DashboardScheduleRoute
@@ -783,6 +802,8 @@ export interface FileRouteTypes {
     | '/dashboard/parent-phones'
     | '/dashboard/permissions'
     | '/dashboard/profile'
+    | '/dashboard/push-broadcast'
+    | '/dashboard/push-preferences'
     | '/dashboard/reports'
     | '/dashboard/scan'
     | '/dashboard/schedule'
@@ -862,6 +883,8 @@ export interface FileRouteTypes {
     | '/dashboard/parent-phones'
     | '/dashboard/permissions'
     | '/dashboard/profile'
+    | '/dashboard/push-broadcast'
+    | '/dashboard/push-preferences'
     | '/dashboard/reports'
     | '/dashboard/scan'
     | '/dashboard/schedule'
@@ -942,6 +965,8 @@ export interface FileRouteTypes {
     | '/dashboard/parent-phones'
     | '/dashboard/permissions'
     | '/dashboard/profile'
+    | '/dashboard/push-broadcast'
+    | '/dashboard/push-preferences'
     | '/dashboard/reports'
     | '/dashboard/scan'
     | '/dashboard/schedule'
@@ -1393,6 +1418,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfileRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/push-broadcast': {
+      id: '/dashboard/push-broadcast'
+      path: '/push-broadcast'
+      fullPath: '/dashboard/push-broadcast'
+      preLoaderRoute: typeof DashboardPushBroadcastRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/push-preferences': {
+      id: '/dashboard/push-preferences'
+      path: '/push-preferences'
+      fullPath: '/dashboard/push-preferences'
+      preLoaderRoute: typeof DashboardPushPreferencesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/reports': {
       id: '/dashboard/reports'
       path: '/reports'
@@ -1592,6 +1631,8 @@ interface DashboardRouteChildren {
   DashboardParentPhonesRoute: typeof DashboardParentPhonesRoute
   DashboardPermissionsRoute: typeof DashboardPermissionsRoute
   DashboardProfileRoute: typeof DashboardProfileRoute
+  DashboardPushBroadcastRoute: typeof DashboardPushBroadcastRoute
+  DashboardPushPreferencesRoute: typeof DashboardPushPreferencesRoute
   DashboardReportsRoute: typeof DashboardReportsRoute
   DashboardScanRoute: typeof DashboardScanRoute
   DashboardScheduleRoute: typeof DashboardScheduleRoute
@@ -1655,6 +1696,8 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardParentPhonesRoute: DashboardParentPhonesRoute,
   DashboardPermissionsRoute: DashboardPermissionsRoute,
   DashboardProfileRoute: DashboardProfileRoute,
+  DashboardPushBroadcastRoute: DashboardPushBroadcastRoute,
+  DashboardPushPreferencesRoute: DashboardPushPreferencesRoute,
   DashboardReportsRoute: DashboardReportsRoute,
   DashboardScanRoute: DashboardScanRoute,
   DashboardScheduleRoute: DashboardScheduleRoute,

@@ -62,7 +62,8 @@
     "justifications": "Justifications numériques",
     "justification_review": "Examiner les justifications numériques",
     "my_permits": "Billets d’entrée numériques",
-    "push_broadcast": "Notifications push"
+    "push_broadcast": "Notifications push",
+    "push_preferences": "Notifications de mon téléphone"
   },
   "landing": {
     "hero_title": "Une gestion scolaire intelligente, sécurisée, qui fonctionne hors ligne",
@@ -539,7 +540,7 @@
     "denied": "Notifications bloquées. Autorisez-les dans les réglages du site.",
     "unsupported": "Ce navigateur ne prend pas en charge les notifications.",
     "new_tab": "Ouvrez l’application dans un onglet séparé ou via le lien publié.",
-    "ios_install": "Sur iPhone : ajoutez l’app à l’écran d’accueil puis ouvrez-la depuis l’icône.",
+    "ios_install": "Sur iPhone (iOS 16.4 ou supérieur) : ajoutez l’app à l’écran d’accueil puis ouvrez-la depuis l’icône.",
     "not_configured": "Le service de notifications n’est pas encore configuré.",
     "failed": "Échec de l’activation, réessayez.",
     "page_title": "Diffusion de notifications",
@@ -557,7 +558,7 @@
     "teachers": "Enseignants",
     "send": "Envoyer",
     "sending": "Envoi…",
-    "sent": "Envoyé à {{delivered}} appareils sur {{devices}} ({{recipients}} utilisateurs)",
+    "sent": "Le service a accepté {{delivered}} envois sur {{devices}} appareils ({{recipients}} utilisateurs).",
     "no_devices": "Aucun appareil activé chez ces destinataires.",
     "history": "Dernières notifications",
     "empty": "Aucune notification envoyée.",
@@ -573,6 +574,11 @@
     "role_gate_monitor": "Agents d’entrée",
     "role_class_rep": "Délégués",
     "role_class_rep_deputy": "Délégués adjoints",
-    "role_developer": "Développeur"
+    "role_developer": "Développeur",
+    "preferences": "Notifications de mon téléphone",
+    "failure_count": "Échec pour {{n}} appareils.",
+    "send_failed": "Échec de l’envoi. Vérifiez la connexion et réessayez.",
+    "disable": "Désactiver sur cet appareil",
+    "disabled": "Notifications désactivées sur cet appareil"
   }
 }

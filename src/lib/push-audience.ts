@@ -19,7 +19,7 @@ export type Audience = z.infer<typeof audienceSchema>;
 export const broadcastSchema = z.object({
   title: z.string().trim().min(1).max(80),
   body: z.string().trim().min(1).max(500),
-  path: z.string().trim().max(200).regex(/^\/(?!\/)/).optional(),
+  path: z.enum(["/dashboard", "/dashboard/inbox", "/dashboard/calendar"]).optional(),
   audience: audienceSchema,
 });
 
