@@ -45,6 +45,12 @@ export const sendPushBroadcast = createServerFn({ method: "POST" })
       audience: data.audience, recipients: userIds.length, devices: tokens.length,
     }).select("id").single();
     if (receiptError || !receipt) throw new Error("Could not record broadcast");
+    for (let i = 0; i < userIds.length; i += 500) {
+      const { error: inboxError } = await supabaseAdmin.from("notifications").insert(
+        userIds.slice(i, i + 500).map(id => ({ recipient_id: id, title: data.title, body: data.body, channel: "inapp", status: "sent", created_by: context.userId })),
+      );
+      if (inboxError) throw new Error("Could not save inbox copies");
+    }
     const result = tokens.length ? await sendToTokens(supabaseAdmin, tokens, { title: data.title, body: data.body, link }, { lovableKey, connKey }) : { delivered: 0, failed: 0 };
     const { error: updateError } = await supabaseAdmin.from("push_broadcasts").update(result).eq("id", receipt.id);
     if (updateError) throw new Error("Could not record delivery result");

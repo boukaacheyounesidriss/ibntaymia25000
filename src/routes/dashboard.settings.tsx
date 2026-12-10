@@ -16,6 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { setSimpleMode, useSimpleMode } from "@/lib/simple-mode";
 import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { AdminControls } from "@/components/AdminControls";
+import { PushOptIn } from "@/components/PushOptIn";
 import { MaintenanceControl } from "@/components/MaintenanceControl";
 
 function SimpleModeCard() {
@@ -108,6 +109,7 @@ function SettingsPage() {
       <UpdateProgressDialog open={applying} progress={progress} remote={remote} />
       <PageHeader title="الإعدادات" description="معلومات التطبيق وإدارة التخزين المؤقت." />
       <InstallAppGuide />
+      <PushOptIn alwaysVisible />
       <SimpleModeCard />
       <MaintenanceControl />
       <AdminControls />

@@ -16,6 +16,7 @@ import { useTranslation } from "react-i18next";
 import { CommandSearch } from "@/components/CommandSearch";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { DesktopAutoBackup } from "@/components/DesktopKit";
+import { HeaderBell } from "@/components/HeaderBell";
 import { PushOptIn } from "@/components/PushOptIn";
 
 export const Route = createFileRoute("/dashboard")({
@@ -115,6 +116,7 @@ function DashboardLayout() {
               >
                 <HelpCircle className="h-4 w-4" />
               </Button>
+              <HeaderBell />
               <LanguageSwitcher />
               <ThemeToggle />
             </div>
