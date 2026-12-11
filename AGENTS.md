@@ -56,3 +56,7 @@ use the editor.
 - Entry-permit broadcasts carry no row data and use private per-account topics authorized by the database; clients refetch scoped reads and retain polling as a fallback.
 - Absence-threshold alerts deduplicate by student, configured academic year and threshold; they are informational and never create a legal notice or change enrollment automatically.
 - Push uses a separate FCM worker scope; authenticated device registration binds tokens to the session and management-authorized sends resolve audiences server-side with at most six outbound requests, preserving offline caching and preventing client-selected recipients from bypassing authorization.
+
+- Daily administration monitoring and official roster reads use authenticated, management-verified server functions with the caller’s RLS client and paginated date/class-scoped reads; this prevents school-wide disclosure and silent row truncation.
+- Daily lesson completion is linked by schedule slot and subgroup coverage, uses Algeria-local time and distinct daily student counts, and treats recorded absences and cover decisions separately; this avoids false completion and double counting.
+- Official paper documents share an A4/A5 print shell with institution settings and signature areas; legal notices print existing issued records and never create enrollment decisions.

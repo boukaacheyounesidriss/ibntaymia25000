@@ -26,3 +26,8 @@ describe("digital workflow navigation", () => {
  it("lets the class representative view permits without reviewing documents", () => { expect(canAccess("/dashboard/my-permits", ["class_rep"])).toBe(true); expect(canAccess("/dashboard/justification-review", ["class_rep"])).toBe(false); });
  it("allows supervisors to review without gaining the owner audit page", () => { expect(canAccess("/dashboard/justification-review", ["supervisor"])).toBe(true); expect(canAccess("/dashboard/activity", ["supervisor"], "another-user")).toBe(false); });
 });
+
+ describe("daily administration pages", () => {
+  it("allows supervisors to monitor and print", () => { expect(canAccess("/dashboard/daily-monitor", ["supervisor"])).toBe(true); expect(canAccess("/dashboard/official-documents", ["digital_advisor"])).toBe(true); });
+  it("does not give students or parents access to school-wide monitoring", () => { expect(canAccess("/dashboard/daily-monitor", ["student"])).toBe(false); expect(canAccess("/dashboard/official-documents", ["parent"])).toBe(false); });
+ });

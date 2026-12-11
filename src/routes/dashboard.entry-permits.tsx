@@ -10,8 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { InstitutionLetterhead } from "@/components/InstitutionLetterhead";
-import { useInstitution } from "@/lib/use-institution";
+import { OfficialPrint } from "@/components/OfficialPrint";
 
 export const Route = createFileRoute("/dashboard/entry-permits")({
   component: EntryPermitsPage,
@@ -189,23 +188,14 @@ function EntryPermitsPage() {
 }
 
 function PermitSlip({ p, onClose }: { p: Permit; onClose: () => void }) {
-  const { data: institution } = useInstitution();
-  return (
-    <div dir="rtl" className="space-y-4">
-      <div className="flex gap-2 print:hidden">
-        <Button disabled={!institution?.name} onClick={() => window.print()}><Printer className="h-4 w-4" /> طباعة</Button>
-        <Button variant="outline" onClick={onClose}>رجوع</Button>
-      </div>
-      <div className="w-[105mm] max-w-full space-y-2 border-2 border-foreground p-4 text-sm">
-        <InstitutionLetterhead />
-        <p className="text-center font-bold">تصريح دخول</p>
-        <div className="flex justify-between"><span>رقم: {p.daily_no}</span><span>{p.permit_date}</span></div>
-        <p>التلميذ(ة): <b>{p.students?.full_name}</b></p>
-        <p>القسم: <b>{p.students?.classes?.name}</b></p>
-        <p>ساعة الدخول: {new Date(p.entry_time).toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit" })}{p.period ? ` — الحصة ${p.period}` : ""}</p>
-        <p>النوع: {p.kind === "late" ? "تأخر" : "بعد غياب"} — {p.justified ? `مبرر (${p.reason})` : "غير مبرر"}</p>
-        <div className="flex justify-between pt-6"><span>المراقب العام</span><span>الختم</span></div>
-      </div>
+  return <OfficialPrint size="A5" title="تصريح دخول" onClose={onClose}>
+    <div className="space-y-3 text-sm">
+      <div className="flex justify-between"><span>رقم: {p.daily_no}</span><span>{p.permit_date}</span></div>
+      <p>التلميذ(ة): <b>{p.students?.full_name}</b></p>
+      <p>القسم: <b>{p.students?.classes?.name}</b></p>
+      <p>ساعة الدخول: {new Date(p.entry_time).toLocaleTimeString("ar-DZ", { timeZone: "Africa/Algiers", hour: "2-digit", minute: "2-digit" })}{p.period ? ` — الحصة ${p.period}` : ""}</p>
+      <p>النوع: {p.kind === "late" ? "تأخر" : "بعد غياب"} — {p.justified ? `مبرر (${p.reason})` : "غير مبرر"}</p>
+      <div className="flex justify-between pt-12"><span>المراقب العام — الإمضاء</span><span>ختم المؤسسة</span></div>
     </div>
-  );
+  </OfficialPrint>;
 }

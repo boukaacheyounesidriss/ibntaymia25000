@@ -12,6 +12,7 @@ export const NAV_GROUPS: { id: NavGroupId; label: string }[] = [
 ];
 
 const MAP: Record<string, NavGroupId> = {
+  "/dashboard/daily-monitor": "daily", "/dashboard/official-documents": "legal",
   "/dashboard": "home", "/dashboard/inbox": "home", "/dashboard/admin": "home", "/dashboard/director": "home",
   "/dashboard/push-preferences": "account",
   "/dashboard/supervisor": "home", "/dashboard/teacher": "home", "/dashboard/parent": "home",

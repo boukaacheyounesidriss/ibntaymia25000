@@ -1,0 +1,20 @@
+import { describe, expect, it, vi } from 'vitest';
+import { schoolClock, monitorStatus, attendanceTotals, slotRecorded, type MonitorSlot } from './daily-monitor';
+import { requireDailyManagement, dailyDateSchema } from './daily-monitor.functions';
+import { officialPageSize, rollCallScope } from './official-print';
+const slot: MonitorSlot = { id:'slot',class_id:'class',teacher_id:'teacher',subject:'math',start_time:'08:00:00',end_time:'09:00:00',group_label:'all',classes:{name:'class'} };
+const now = {date:'2026-12-10',time:'08:15'};
+describe('daily operational rules', () => {
+ it('alerts at fifteen minutes, not fourteen', () => { expect(monitorStatus(slot,[],[],[],now.date,{...now,time:'08:14'})).toBe('pending'); expect(monitorStatus(slot,[],[],[],now.date,now)).toBe('overdue'); });
+ it('keeps future lessons out of overdue totals', () => expect(monitorStatus({...slot,start_time:'09:00:00'},[],[],[],now.date,now)).toBe('upcoming'));
+ it('requires both subgroups before a whole class is complete', () => { const sessions=[{id:'a',slot_id:'slot',group_scope:'g1'}]; expect(slotRecorded(slot,sessions)).toBe(false); expect(slotRecorded(slot,[...sessions,{id:'b',slot_id:'slot',group_scope:'g2'}])).toBe(true); expect(slotRecorded({...slot,group_label:'g1'},sessions)).toBe(true); });
+ it('identifies absence only for the affected lesson', () => { expect(monitorStatus(slot,[],[{teacher_id:'teacher',slot_ids:['other']}],[],now.date,now)).toBe('overdue'); expect(monitorStatus(slot,[],[{teacher_id:'teacher',slot_ids:null}],[],now.date,now)).toBe('uncovered'); });
+ it('excludes dismissed lessons from late recording', () => expect(monitorStatus(slot,[],[],[{slot_id:'slot',decision:'dismissed',substitute_teacher_id:null}],now.date,now)).toBe('cancelled'));
+ it('counts a student once per daily status', () => expect(attendanceTotals([{student_id:'a',status:'absent'},{student_id:'a',status:'absent'},{student_id:'b',status:'late'}])).toEqual({absent:1,late:1}));
+ it('uses Algeria date at the UTC midnight boundary', () => expect(schoolClock(new Date('2026-12-09T23:15:00Z'))).toEqual({date:'2026-12-10',time:'00:15'}));
+ it('rejects invalid calendar dates', () => expect(dailyDateSchema.safeParse({date:'2026-02-30'}).success).toBe(false));
+ it('rejects non-management accounts server-side', async () => { const rpc=vi.fn().mockResolvedValue({data:false,error:null}); await expect(requireDailyManagement({rpc},'student')).rejects.toThrow(); expect(rpc).toHaveBeenCalledWith('is_management',{_uid:'student'}); });
+ it('accepts verified management', async () => { await expect(requireDailyManagement({rpc:vi.fn().mockResolvedValue({data:true,error:null})},'manager')).resolves.toBeUndefined(); });
+ it('supports the requested A4 and A5 formats', () => { expect(officialPageSize('A4')).toBe('A4 portrait'); expect(officialPageSize('A5')).toBe('A5 portrait'); });
+ it('restricts subgroup roll calls to their members', () => expect(rollCallScope([{subgroup:'g1'},{subgroup:'g2'}],'g1')).toEqual([{subgroup:'g1'}]));
+});

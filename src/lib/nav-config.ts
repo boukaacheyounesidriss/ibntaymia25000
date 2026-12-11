@@ -8,6 +8,8 @@ export type NavItem = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
+  { url: "/dashboard/daily-monitor", labelKey: "monitor.title", roles: ["admin", "director", "supervisor", "digital_advisor"] },
+  { url: "/dashboard/official-documents", labelKey: "documents.title", roles: ["admin", "director", "supervisor", "digital_advisor"] },
   { url: "/dashboard/justifications", labelKey: "nav.justifications", roles: ["student", "parent"] },
   { url: "/dashboard/my-permits", labelKey: "nav.my_permits", roles: ["student", "parent", "class_rep", "class_rep_deputy"] },
   { url: "/dashboard/justification-review", labelKey: "nav.justification_review", roles: ["admin", "director", "supervisor", "digital_advisor"] },

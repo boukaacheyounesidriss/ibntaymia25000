@@ -38,6 +38,7 @@ import { Route as DashboardClassGroupsRouteImport } from './routes/dashboard.cla
 import { Route as DashboardClassRepAttendanceRouteImport } from './routes/dashboard.class-rep-attendance'
 import { Route as DashboardClassRepsRouteImport } from './routes/dashboard.class-reps'
 import { Route as DashboardConsoleRouteImport } from './routes/dashboard.console'
+import { Route as DashboardDailyMonitorRouteImport } from './routes/dashboard.daily-monitor'
 import { Route as DashboardDataRouteImport } from './routes/dashboard.data'
 import { Route as DashboardDecisionsRouteImport } from './routes/dashboard.decisions'
 import { Route as DashboardDiagnosticsRouteImport } from './routes/dashboard.diagnostics'
@@ -62,6 +63,7 @@ import { Route as DashboardMyPermitsRouteImport } from './routes/dashboard.my-pe
 import { Route as DashboardMySessionsRouteImport } from './routes/dashboard.my-sessions'
 import { Route as DashboardMyTeachersRouteImport } from './routes/dashboard.my-teachers'
 import { Route as DashboardNotificationsRouteImport } from './routes/dashboard.notifications'
+import { Route as DashboardOfficialDocumentsRouteImport } from './routes/dashboard.official-documents'
 import { Route as DashboardOfflineRouteImport } from './routes/dashboard.offline'
 import { Route as DashboardParentRouteImport } from './routes/dashboard.parent'
 import { Route as DashboardParentPhonesRouteImport } from './routes/dashboard.parent-phones'
@@ -237,6 +239,11 @@ const DashboardConsoleRoute = DashboardConsoleRouteImport.update({
   path: '/console',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardDailyMonitorRoute = DashboardDailyMonitorRouteImport.update({
+  id: '/daily-monitor',
+  path: '/daily-monitor',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardDataRoute = DashboardDataRouteImport.update({
   id: '/data',
   path: '/data',
@@ -358,6 +365,12 @@ const DashboardNotificationsRoute = DashboardNotificationsRouteImport.update({
   path: '/notifications',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardOfficialDocumentsRoute =
+  DashboardOfficialDocumentsRouteImport.update({
+    id: '/official-documents',
+    path: '/official-documents',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardOfflineRoute = DashboardOfflineRouteImport.update({
   id: '/offline',
   path: '/offline',
@@ -525,6 +538,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/class-rep-attendance': typeof DashboardClassRepAttendanceRoute
   '/dashboard/class-reps': typeof DashboardClassRepsRoute
   '/dashboard/console': typeof DashboardConsoleRoute
+  '/dashboard/daily-monitor': typeof DashboardDailyMonitorRoute
   '/dashboard/data': typeof DashboardDataRoute
   '/dashboard/decisions': typeof DashboardDecisionsRoute
   '/dashboard/diagnostics': typeof DashboardDiagnosticsRoute
@@ -549,6 +563,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/my-sessions': typeof DashboardMySessionsRoute
   '/dashboard/my-teachers': typeof DashboardMyTeachersRoute
   '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/official-documents': typeof DashboardOfficialDocumentsRoute
   '/dashboard/offline': typeof DashboardOfflineRoute
   '/dashboard/parent': typeof DashboardParentRoute
   '/dashboard/parent-phones': typeof DashboardParentPhonesRoute
@@ -606,6 +621,7 @@ export interface FileRoutesByTo {
   '/dashboard/class-rep-attendance': typeof DashboardClassRepAttendanceRoute
   '/dashboard/class-reps': typeof DashboardClassRepsRoute
   '/dashboard/console': typeof DashboardConsoleRoute
+  '/dashboard/daily-monitor': typeof DashboardDailyMonitorRoute
   '/dashboard/data': typeof DashboardDataRoute
   '/dashboard/decisions': typeof DashboardDecisionsRoute
   '/dashboard/diagnostics': typeof DashboardDiagnosticsRoute
@@ -630,6 +646,7 @@ export interface FileRoutesByTo {
   '/dashboard/my-sessions': typeof DashboardMySessionsRoute
   '/dashboard/my-teachers': typeof DashboardMyTeachersRoute
   '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/official-documents': typeof DashboardOfficialDocumentsRoute
   '/dashboard/offline': typeof DashboardOfflineRoute
   '/dashboard/parent': typeof DashboardParentRoute
   '/dashboard/parent-phones': typeof DashboardParentPhonesRoute
@@ -689,6 +706,7 @@ export interface FileRoutesById {
   '/dashboard/class-rep-attendance': typeof DashboardClassRepAttendanceRoute
   '/dashboard/class-reps': typeof DashboardClassRepsRoute
   '/dashboard/console': typeof DashboardConsoleRoute
+  '/dashboard/daily-monitor': typeof DashboardDailyMonitorRoute
   '/dashboard/data': typeof DashboardDataRoute
   '/dashboard/decisions': typeof DashboardDecisionsRoute
   '/dashboard/diagnostics': typeof DashboardDiagnosticsRoute
@@ -713,6 +731,7 @@ export interface FileRoutesById {
   '/dashboard/my-sessions': typeof DashboardMySessionsRoute
   '/dashboard/my-teachers': typeof DashboardMyTeachersRoute
   '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/official-documents': typeof DashboardOfficialDocumentsRoute
   '/dashboard/offline': typeof DashboardOfflineRoute
   '/dashboard/parent': typeof DashboardParentRoute
   '/dashboard/parent-phones': typeof DashboardParentPhonesRoute
@@ -773,6 +792,7 @@ export interface FileRouteTypes {
     | '/dashboard/class-rep-attendance'
     | '/dashboard/class-reps'
     | '/dashboard/console'
+    | '/dashboard/daily-monitor'
     | '/dashboard/data'
     | '/dashboard/decisions'
     | '/dashboard/diagnostics'
@@ -797,6 +817,7 @@ export interface FileRouteTypes {
     | '/dashboard/my-sessions'
     | '/dashboard/my-teachers'
     | '/dashboard/notifications'
+    | '/dashboard/official-documents'
     | '/dashboard/offline'
     | '/dashboard/parent'
     | '/dashboard/parent-phones'
@@ -854,6 +875,7 @@ export interface FileRouteTypes {
     | '/dashboard/class-rep-attendance'
     | '/dashboard/class-reps'
     | '/dashboard/console'
+    | '/dashboard/daily-monitor'
     | '/dashboard/data'
     | '/dashboard/decisions'
     | '/dashboard/diagnostics'
@@ -878,6 +900,7 @@ export interface FileRouteTypes {
     | '/dashboard/my-sessions'
     | '/dashboard/my-teachers'
     | '/dashboard/notifications'
+    | '/dashboard/official-documents'
     | '/dashboard/offline'
     | '/dashboard/parent'
     | '/dashboard/parent-phones'
@@ -936,6 +959,7 @@ export interface FileRouteTypes {
     | '/dashboard/class-rep-attendance'
     | '/dashboard/class-reps'
     | '/dashboard/console'
+    | '/dashboard/daily-monitor'
     | '/dashboard/data'
     | '/dashboard/decisions'
     | '/dashboard/diagnostics'
@@ -960,6 +984,7 @@ export interface FileRouteTypes {
     | '/dashboard/my-sessions'
     | '/dashboard/my-teachers'
     | '/dashboard/notifications'
+    | '/dashboard/official-documents'
     | '/dashboard/offline'
     | '/dashboard/parent'
     | '/dashboard/parent-phones'
@@ -1215,6 +1240,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardConsoleRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/daily-monitor': {
+      id: '/dashboard/daily-monitor'
+      path: '/daily-monitor'
+      fullPath: '/dashboard/daily-monitor'
+      preLoaderRoute: typeof DashboardDailyMonitorRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/data': {
       id: '/dashboard/data'
       path: '/data'
@@ -1381,6 +1413,13 @@ declare module '@tanstack/react-router' {
       path: '/notifications'
       fullPath: '/dashboard/notifications'
       preLoaderRoute: typeof DashboardNotificationsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/official-documents': {
+      id: '/dashboard/official-documents'
+      path: '/official-documents'
+      fullPath: '/dashboard/official-documents'
+      preLoaderRoute: typeof DashboardOfficialDocumentsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/offline': {
@@ -1602,6 +1641,7 @@ interface DashboardRouteChildren {
   DashboardClassRepAttendanceRoute: typeof DashboardClassRepAttendanceRoute
   DashboardClassRepsRoute: typeof DashboardClassRepsRoute
   DashboardConsoleRoute: typeof DashboardConsoleRoute
+  DashboardDailyMonitorRoute: typeof DashboardDailyMonitorRoute
   DashboardDataRoute: typeof DashboardDataRoute
   DashboardDecisionsRoute: typeof DashboardDecisionsRoute
   DashboardDiagnosticsRoute: typeof DashboardDiagnosticsRoute
@@ -1626,6 +1666,7 @@ interface DashboardRouteChildren {
   DashboardMySessionsRoute: typeof DashboardMySessionsRoute
   DashboardMyTeachersRoute: typeof DashboardMyTeachersRoute
   DashboardNotificationsRoute: typeof DashboardNotificationsRoute
+  DashboardOfficialDocumentsRoute: typeof DashboardOfficialDocumentsRoute
   DashboardOfflineRoute: typeof DashboardOfflineRoute
   DashboardParentRoute: typeof DashboardParentRoute
   DashboardParentPhonesRoute: typeof DashboardParentPhonesRoute
@@ -1667,6 +1708,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardClassRepAttendanceRoute: DashboardClassRepAttendanceRoute,
   DashboardClassRepsRoute: DashboardClassRepsRoute,
   DashboardConsoleRoute: DashboardConsoleRoute,
+  DashboardDailyMonitorRoute: DashboardDailyMonitorRoute,
   DashboardDataRoute: DashboardDataRoute,
   DashboardDecisionsRoute: DashboardDecisionsRoute,
   DashboardDiagnosticsRoute: DashboardDiagnosticsRoute,
@@ -1691,6 +1733,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardMySessionsRoute: DashboardMySessionsRoute,
   DashboardMyTeachersRoute: DashboardMyTeachersRoute,
   DashboardNotificationsRoute: DashboardNotificationsRoute,
+  DashboardOfficialDocumentsRoute: DashboardOfficialDocumentsRoute,
   DashboardOfflineRoute: DashboardOfflineRoute,
   DashboardParentRoute: DashboardParentRoute,
   DashboardParentPhonesRoute: DashboardParentPhonesRoute,

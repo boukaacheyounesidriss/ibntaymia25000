@@ -13,8 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { InstitutionLetterhead } from "@/components/InstitutionLetterhead";
-import { useInstitution } from "@/lib/use-institution";
+import { OfficialPrint } from "@/components/OfficialPrint";
 
 export const Route = createFileRoute("/dashboard/legal-notices")({
   component: LegalNoticesPage,
@@ -223,23 +222,15 @@ function LegalNoticesPage() {
 }
 
 function NoticePrint({ st, n, onClose }: { st: Standing; n: Notice; onClose: () => void }) {
-  const { data: institution } = useInstitution();
-  return (
-    <div dir="rtl" className="mx-auto max-w-2xl space-y-6 bg-background p-8 text-foreground">
-      <div className="flex gap-2 print:hidden">
-        <Button disabled={!institution?.name} onClick={() => window.print()}><Printer className="h-4 w-4" /> طباعة</Button>
-        <Button variant="outline" onClick={onClose}>رجوع</Button>
-      </div>
-      <InstitutionLetterhead />
-      <div className="flex justify-between text-sm"><span>الرقم: {n.serial}</span><span>التاريخ: {new Date(n.issued_at).toLocaleDateString("ar-DZ")}</span></div>
-      <h2 className="text-center text-xl font-bold">{NOTICE_LABEL[n.level]} بالغياب</h2>
-      <div className="space-y-3 leading-8">
-        <p>إلى السيد/السيدة: <b>{st.guardian_name || "ولي التلميذ"}</b></p>
-        <p>نعلمكم أن ابنكم/ابنتكم <b>{st.full_name}</b> المسجل(ة) بالقسم <b>{st.class_name}</b> تغيب(ت) دون مبرر لمدة <b>{n.unjustified_days}</b> يوماً، في التواريخ التالية:</p>
-        <p className="text-sm">{n.absence_dates.join(" ، ")}</p>
-        <p>لذا نطلب منكم الحضور إلى الثانوية في أقرب الآجال لتبرير هذا الغياب.{n.level === 3 && " وفي حال عدم الاستجابة، يُعرض ملف التلميذ لإجراء الشطب وفق التنظيم المعمول به."}</p>
-      </div>
-      <div className="flex justify-between pt-12 text-sm"><span>إمضاء الولي</span><span>المدير</span></div>
+  return <OfficialPrint size="A4" title={`${NOTICE_LABEL[n.level]} بالغياب`} onClose={onClose}>
+    <div className="flex justify-between text-sm"><span>الرقم: {n.serial}</span><span>التاريخ: {new Date(n.issued_at).toLocaleDateString("ar-DZ", { timeZone: "Africa/Algiers" })}</span></div>
+    <div className="space-y-4 leading-8">
+      <p>إلى السيد/السيدة: <b>{st.guardian_name || "ولي التلميذ"}</b></p>
+      <p>نعلمكم أن ابنكم/ابنتكم <b>{st.full_name}</b> المسجل(ة) بالقسم <b>{st.class_name}</b> تغيب(ت) دون مبرر لمدة <b>{n.unjustified_days}</b> يوماً، في التواريخ التالية:</p>
+      <p className="text-sm">{n.absence_dates.join(" ، ")}</p>
+      <p>لذا نطلب منكم الحضور إلى الثانوية في أقرب الآجال لتبرير هذا الغياب.{n.level === 3 && " وفي حال عدم الاستجابة، يُعرض ملف التلميذ للإدارة وفق التنظيم المعمول به؛ ولا يُعد هذا الإشعار قرار شطب."}</p>
     </div>
-  );
+    <div className="flex justify-between pt-12 text-sm"><span>إمضاء الولي</span><span>المدير — الإمضاء والختم</span></div>
+    <div className="mt-12 border-t border-border pt-4 text-sm"><p>وصل استلام — الإشعار رقم {n.serial}</p><p className="mt-3">اسم المستلم: .................................... التاريخ: ........................</p><p className="mt-3">التوقيع: ....................................</p></div>
+  </OfficialPrint>;
 }

@@ -48,6 +48,9 @@
 }
 
 :root {
+  --paper: #ffffff;
+  --paper-ink: #000000;
+  --paper-border: #999999;
   --apple-background: #000000;
   --apple-foreground: #FFFFFF;
   --google-background: #FFFFFF;
